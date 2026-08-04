@@ -1,0 +1,177 @@
+// ============================================================
+//  useQuestions.js  —  Supabase CRUD + realtime + server-side filter
+//  Phase 1 hoàn chỉnh.
+// ============================================================
+
+import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import { supabase, isSupabaseConfigured, supabaseConfigError } from '../lib/supabaseClient';
+import { normalizeOptions } from '../lib/constants';
+
+/** Chuẩn hoá một row từ DB về shape mà UI dùng */
+function mapRow(row) {
+  return {
+    ...row,
+    options:    normalizeOptions(row.options),
+    image_urls: normalizeOptions(row.image_urls),
+    refs:       normalizeOptions(row.refs),
+  };
+}
+
+export function useQuestions(initialFilters = {}) {
+  const [questions, setQuestions] = useState([]);
+  const [loading, setLoading]     = useState(true);
+  const [error, setError]         = useState(null);
+
+  // Giữ filters mới nhất để realtime refetch đúng điều kiện
+  const filtersRef = useRef(initialFilters);
+
+  // ── 1. FETCH / READ (server-side filter) ───────────────────
+  const fetchQuestions = useCallback(async (filters = {}) => {
+    if (!isSupabaseConfigured) {
+      setError({ message: supabaseConfigError?.reason || 'Supabase chưa được cấu hình.' });
+      setLoading(false);
+      return;
+    }
+
+    filtersRef.current = filters;
+    setLoading(true);
+    setError(null);
+
+    try {
+      let query = supabase
+        .from('questions')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (filters.subject)    query = query.eq('subject', filters.subject);
+      if (filters.difficulty) query = query.eq('difficulty', filters.difficulty);
+      if (filters.examCode)   query = query.eq('exam_code', filters.examCode);
+      if (filters.search) {
+        const term = filters.search.replace(/[%,]/g, ' ').trim();
+        if (term) query = query.or(`question.ilike.%${term}%,chapter.ilike.%${term}%`);
+      }
+      if (filters.limit) query = query.limit(filters.limit);
+
+      const { data, error: queryErr } = await query;
+      if (queryErr) throw queryErr;
+
+      setQuestions((data || []).map(mapRow));
+    } catch (err) {
+      console.error('[useQuestions] fetch error:', err);
+      setError(err);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  // ── 2. CREATE ──────────────────────────────────────────────
+  const createQuestion = useCallback(async (newQuestion) => {
+    const { data: userData } = await supabase.auth.getUser();
+
+    const payload = {
+      ...newQuestion,
+      created_by: userData?.user?.id ?? null,
+    };
+
+    const { data, error: insertErr } = await supabase
+      .from('questions')
+      .insert([payload])
+      .select()
+      .single();
+
+    if (insertErr) {
+      console.error('[useQuestions] create error:', insertErr);
+      throw insertErr;
+    }
+
+    setQuestions(prev => [mapRow(data), ...prev]);
+    return mapRow(data);
+  }, []);
+
+  // ── 3. UPDATE ──────────────────────────────────────────────
+  const updateQuestion = useCallback(async (id, updates) => {
+    const { data, error: updateErr } = await supabase
+      .from('questions')
+      .update(updates)
+      .eq('id', id)
+      .select()
+      .single();
+
+    if (updateErr) {
+      console.error('[useQuestions] update error:', updateErr);
+      throw updateErr;
+    }
+
+    setQuestions(prev => prev.map(q => (q.id === id ? mapRow(data) : q)));
+    return mapRow(data);
+  }, []);
+
+  // ── 4. DELETE ──────────────────────────────────────────────
+  const deleteQuestion = useCallback(async (id) => {
+    const { error: deleteErr } = await supabase
+      .from('questions')
+      .delete()
+      .eq('id', id);
+
+    if (deleteErr) {
+      console.error('[useQuestions] delete error:', deleteErr);
+      throw deleteErr;
+    }
+
+    setQuestions(prev => prev.filter(q => q.id !== id));
+  }, []);
+
+  // ── 5. Mount: load + realtime channel ──────────────────────
+  useEffect(() => {
+    fetchQuestions(filtersRef.current);
+
+    if (!isSupabaseConfigured) return;
+
+    const channel = supabase
+      .channel('public:questions')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'questions' },
+        () => { fetchQuestions(filtersRef.current); }
+      )
+      .subscribe();
+
+    return () => { supabase.removeChannel(channel); };
+  }, [fetchQuestions]);
+
+  // ── 6. Derived stats ───────────────────────────────────────
+  const stats = useMemo(() => {
+    // Danh sách bộ đề: { code, title, count }
+    const examMap = new Map();
+    for (const q of questions) {
+      if (!q.exam_code) continue;
+      const cur = examMap.get(q.exam_code)
+        || { code: q.exam_code, title: q.exam_title || q.exam_code, count: 0 };
+      cur.count += 1;
+      examMap.set(q.exam_code, cur);
+    }
+
+    return {
+      total:      questions.length,
+      easy:       questions.filter(q => q.difficulty === 'easy').length,
+      medium:     questions.filter(q => q.difficulty === 'medium').length,
+      hard:       questions.filter(q => q.difficulty === 'hard').length,
+      withImages: questions.filter(q => q.image_urls?.length > 0).length,
+      noAnswer:   questions.filter(q => !q.answer).length,
+      subjects:   [...new Set(questions.map(q => q.subject).filter(Boolean))],
+      chapters:   [...new Set(questions.map(q => q.chapter).filter(Boolean))],
+      exams:      [...examMap.values()].sort((a, b) => a.code.localeCompare(b.code)),
+    };
+  }, [questions]);
+
+  return {
+    questions,
+    loading,
+    error,
+    stats,
+    fetchQuestions,
+    createQuestion,
+    updateQuestion,
+    deleteQuestion,
+  };
+}

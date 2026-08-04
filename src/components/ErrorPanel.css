@@ -1,0 +1,91 @@
+/* ErrorPanel.css — hiển thị lỗi + hướng dẫn khắc phục */
+.error-panel {
+  display: flex; align-items: flex-start; gap: 1.15rem;
+  padding: 1.4rem 1.5rem;
+  border-radius: var(--radius-xl);
+  border-color: rgba(239,68,68,0.28) !important;
+  background: linear-gradient(180deg, rgba(127,29,29,0.22), rgba(15,28,55,0.85)) !important;
+}
+
+.ep-icon { font-size: 1.9rem; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+
+.ep-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+
+.ep-title {
+  font-size: 1.1rem; font-weight: 800;
+  color: #fca5a5;
+}
+
+.ep-reason {
+  font-size: 0.875rem; line-height: 1.65;
+  color: var(--c-text2);
+}
+
+/* ── Khối hướng dẫn ── */
+.ep-steps {
+  background: rgba(10,20,42,0.55);
+  border: 1px solid var(--c-border2);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+  display: flex; flex-direction: column; gap: 0.5rem;
+}
+
+.ep-steps-label {
+  font-size: 0.7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.07em;
+  color: #fbbf24;
+}
+
+.ep-steps ol {
+  margin: 0; padding-left: 1.15rem;
+  display: flex; flex-direction: column; gap: 0.45rem;
+  font-size: 0.84rem; line-height: 1.6;
+  color: var(--c-text2);
+}
+.ep-steps ol li::marker { color: #60a5fa; font-weight: 700; }
+.ep-steps strong { color: var(--c-text); }
+
+.ep-action {
+  font-size: 0.84rem; line-height: 1.65;
+  color: var(--c-text2);
+}
+
+.error-panel code {
+  font-family: var(--font-mono); font-size: 0.78rem;
+  background: rgba(0,0,0,0.4); padding: 1px 6px; border-radius: 4px;
+  color: #fbbf24; word-break: break-word;
+}
+
+.ep-code {
+  margin-top: 0.5rem;
+  background: rgba(0,0,0,0.45);
+  border: 1px solid var(--c-border2);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+  font-family: var(--font-mono); font-size: 0.74rem; line-height: 1.7;
+  color: #a5b4fc;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.ep-link { color: #60a5fa; font-weight: 600; text-decoration: none; }
+.ep-link:hover { text-decoration: underline; }
+
+/* ── Footer ── */
+.ep-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.75rem; flex-wrap: wrap;
+}
+
+.ep-code-tag {
+  font-size: 0.7rem; color: var(--c-muted);
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--c-border2);
+  border-radius: 99px;
+  padding: 2px 10px;
+  align-self: flex-start;
+}
+
+@media (max-width: 560px) {
+  .error-panel { flex-direction: column; padding: 1.15rem; }
+}

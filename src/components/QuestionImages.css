@@ -1,0 +1,94 @@
+/* QuestionImages.css — ảnh Figure/Table trong câu hỏi */
+.q-images {
+  display: flex; flex-direction: column; gap: 0.75rem;
+}
+.q-images-compact { gap: 0.5rem; }
+
+.q-image {
+  margin: 0;
+  display: flex; flex-direction: column; gap: 4px;
+}
+
+.q-image-btn {
+  position: relative;
+  padding: 0;
+  background: #fff;                     /* ảnh gốc nền trắng */
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: var(--trans);
+  display: block; width: 100%;
+  line-height: 0;
+}
+.q-image-btn:hover {
+  border-color: rgba(59,130,246,0.5);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+}
+
+.q-image-btn img {
+  display: block;
+  width: 100%; height: auto;
+  max-height: 460px;
+  object-fit: contain;
+  background: #fff;
+}
+.q-images-compact .q-image-btn img { max-height: 220px; }
+
+.q-image-zoom {
+  position: absolute; top: 8px; right: 8px;
+  width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(7,16,31,0.78);
+  border: 1px solid rgba(148,163,184,0.35);
+  border-radius: 8px;
+  color: #e2e8f0;
+  opacity: 0; transition: opacity 0.18s;
+}
+.q-image-btn:hover .q-image-zoom { opacity: 1; }
+
+.q-image-cap {
+  font-size: 0.7rem; color: var(--c-muted);
+  letter-spacing: 0.03em;
+}
+
+/* ── Lightbox ── */
+.q-lightbox {
+  position: fixed; inset: 0;
+  z-index: 9500;
+  background: rgba(3, 8, 20, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 2.5rem 1.25rem 3.5rem;
+  cursor: zoom-out;
+}
+.q-lightbox img {
+  max-width: 100%; max-height: 100%;
+  background: #fff;
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+  cursor: default;
+}
+
+.q-lightbox-close {
+  position: absolute; top: 16px; right: 20px;
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(15,28,55,0.9);
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  color: var(--c-text);
+  font-size: 1.4rem; line-height: 1;
+  cursor: pointer; transition: var(--trans);
+}
+.q-lightbox-close:hover {
+  background: rgba(239,68,68,0.2);
+  border-color: rgba(239,68,68,0.45);
+  color: #f87171;
+}
+
+.q-lightbox-hint {
+  position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+  font-size: 0.75rem; color: var(--c-muted);
+  white-space: nowrap;
+}

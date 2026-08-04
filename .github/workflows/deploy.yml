@@ -1,0 +1,76 @@
+# ============================================================
+#  Deploy QuizForge lên GitHub Pages
+#
+#  CHỈ CẦN 2 BƯỚC (làm 1 lần):
+#   1. Tạo repo trên GitHub rồi push code lên nhánh `main`.
+#   2. Repo → Settings → Pages → Source = "GitHub Actions".
+#
+#  → Xong. Mỗi lần push lên `main`, web tự build và lên sóng tại
+#    https://<user>.github.io/<repo>/
+#
+#  KHÔNG cần khai báo secret: URL + anon key đã nằm trong .env.production
+#  (an toàn — quyền thật do Row Level Security ở Supabase quyết định).
+#  Nếu muốn dùng project Supabase khác, thêm secret cùng tên để ghi đè.
+#
+#  Cũng có thể chạy tay: tab Actions → workflow này → "Run workflow".
+# ============================================================
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Chỉ chạy 1 deploy tại một thời điểm
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run lint
+
+      - name: Build
+        env:
+          # Secret (nếu có) sẽ ghi đè giá trị trong .env.production
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          # Repo dạng <user>.github.io → base '/', còn lại '/<repo>/'
+          VITE_BASE: ${{ endsWith(github.repository, format('{0}.github.io', github.repository_owner)) && '/' || format('/{0}/', github.event.repository.name) }}
+        run: npm run build
+
+      - name: SPA fallback + tắt Jekyll
+        run: |
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

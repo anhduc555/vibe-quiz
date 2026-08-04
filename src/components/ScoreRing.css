@@ -1,0 +1,30 @@
+/* ScoreRing.css — Phase 3 */
+.score-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.score-ring svg { display: block; }
+
+.score-ring-center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.score-ring-value {
+  font-size: 2.4rem; font-weight: 900; line-height: 1;
+  letter-spacing: -0.02em;
+}
+.score-ring-pct { font-size: 1.1rem; font-weight: 700; opacity: 0.75; margin-left: 2px; }
+
+.score-ring-grade {
+  font-family: var(--font-mono);
+  font-size: 0.72rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--c-muted);
+}
