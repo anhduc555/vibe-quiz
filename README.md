@@ -1,0 +1,335 @@
+# QuizForge
+
+Nền tảng luyện thi trắc nghiệm full-stack: **React 19 + Vite + Supabase (Postgres, Auth, Realtime)**.
+
+Admin quản lý ngân hàng câu hỏi (CRUD), học viên làm bài có bấm giờ, được chấm điểm tự động,
+xem lại đáp án chi tiết và theo dõi tiến độ học tập qua biểu đồ phân tích.
+
+---
+
+## Tính năng
+
+| Nhóm | Chi tiết |
+|---|---|
+| **Ngân hàng câu hỏi** | CRUD đầy đủ, tìm kiếm & lọc phía server (môn / độ khó / nội dung), cập nhật realtime qua Supabase channel |
+| **Làm bài** | Chọn môn, độ khó, số câu, giới hạn thời gian; trộn câu hỏi; palette điều hướng; đánh dấu câu; tự động nộp khi hết giờ |
+| **Phím tắt** | `A`–`D` hoặc `1`–`4` chọn đáp án · `←` `→` chuyển câu · `F` đánh dấu · `Ctrl`+`Enter` nộp bài |
+| **Kết quả** | Vòng tròn điểm có animation, xếp hạng A–F, thống kê đúng/sai/bỏ trống, phân tích theo độ khó & chương, xem lại từng câu kèm giải thích |
+| **Lịch sử & phân tích** | Điểm trung bình, điểm cao nhất, độ chính xác, tổng thời gian, biểu đồ diễn biến 10 lần gần nhất, hiệu suất theo môn |
+| **Phân quyền** | Supabase Auth (email + password), role `admin` / `student`, bảo vệ route bằng `ProtectedRoute`, Row Level Security ở tầng database |
+
+---
+
+## Cấu trúc project
+
+```
+exam_v1_*.pdf             # Đề gốc 1 (60 câu)
+exam_v2_*.pdf             # Đề gốc 2 (60 câu)
+scripts/
+  check-supabase.mjs      # `npm run check` — kiểm tra env, bảng, cấu hình Auth
+  extract_exams.py        # PDF → 120 câu + ảnh Figure/Table
+  inspect_exams.py        # Kiểm tra chất lượng dữ liệu trích xuất
+  build_seed_sql.py       # JSON → sql/seed-exams.sql
+sql/
+  schema.sql              # Setup: tables, RLS, grants, triggers, realtime, seed
+  migration-exams.sql     # Thêm exam_code, question_no, image_urls, refs
+  seed-exams.sql          # 120 câu từ 2 bộ đề (tự sinh)
+  verify.sql              # Kiểm tra setup (10 mục PASS / FAIL / WARN)
+public/exams/             # Ảnh Figure/Table đã render từ PDF
+src/
+  App.jsx                 # Routing + providers
+  main.jsx
+  index.css               # Design system (tokens, glass, buttons, forms, animations)
+  context/
+    AuthContext.jsx       # AuthProvider: session + profile (role), signIn/signUp/signOut
+    auth-context.js       # Context object của Auth
+    toast-context.js      # Context object + icon của Toast
+  hooks/
+    useAuth.js            # Truy cập AuthContext
+    useToast.js           # Truy cập ToastContext
+    useQuestions.js       # CRUD + realtime + server-side filter + stats
+    useExamSessions.js    # Lưu/đọc phiên thi + analytics
+  lib/
+    supabaseClient.js     # Client + validate URL/key (isSupabaseConfigured)
+    constants.js          # Hằng số + helper thuần (format, shuffle, grade…)
+    errors.js             # Diễn giải lỗi Supabase thành hướng dẫn khắc phục
+  components/
+    Navbar.jsx            # Điều hướng + menu người dùng
+    ProtectedRoute.jsx    # Chặn route theo đăng nhập / quyền admin
+    ErrorPanel.jsx        # Panel lỗi + hướng dẫn sửa (config / query)
+    QuestionImages.jsx    # Ảnh Figure/Table + lightbox phóng to
+    Modal.jsx             # Dialog + ConfirmModal
+    Toast.jsx             # ToastProvider (thông báo toàn cục)
+    QuestionForm.jsx      # Form tạo / sửa câu hỏi
+    ScoreRing.jsx         # Vòng tròn điểm SVG
+  pages/
+    DashboardPage.jsx     # Trang chủ: hero, thống kê, môn học, tính năng
+    LoginPage.jsx         # Đăng nhập / đăng ký
+    ExamPage.jsx          # Cấu hình đề + làm bài
+    ResultsPage.jsx       # Kết quả + xem lại đáp án
+    HistoryPage.jsx       # Lịch sử + phân tích
+    ManagePage.jsx        # Admin CRUD panel
+vercel.json               # SPA rewrites + cache headers
+.env.example              # Mẫu biến môi trường
+```
+
+---
+
+## Cài đặt
+
+### 1. Cài dependencies
+
+```bash
+npm install
+```
+
+### 2. Cấu hình `.env.local`
+
+Tạo file `.env.local` ở gốc project (có thể copy từ `.env.example`):
+
+```env
+VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-public-key
+```
+
+Lấy giá trị tại **Supabase Dashboard → Project Settings → API Keys**:
+`Project URL` → `VITE_SUPABASE_URL`, key `anon public` / `publishable` → `VITE_SUPABASE_ANON_KEY`.
+Dùng nút **Copy** để tránh copy thiếu ký tự.
+
+> `.env.local` đã được `.gitignore` bỏ qua. Sau khi sửa file này phải **restart dev server**.
+
+### 3. Kiểm tra kết nối
+
+```bash
+npm run check
+```
+
+Lệnh này đọc `.env.local`, gọi thẳng Supabase và in ra chính xác việc còn phải làm
+(sai key / thiếu bảng / cấu hình Auth). Chạy lại sau mỗi lần sửa.
+
+### 4. Chạy dev server
+
+```bash
+npm run dev
+```
+
+Mở <http://localhost:5173>. Nếu env sai/thiếu, trang chủ cũng hiện panel lỗi kèm hướng dẫn cụ thể.
+
+---
+
+## Setup Supabase (bắt buộc, làm 1 lần)
+
+### Bước 1 — Chạy schema
+
+**Dashboard → SQL Editor → New query** → dán toàn bộ `sql/schema.sql` → **Run**.
+
+Script tạo/bổ sung:
+
+| Thành phần | Nội dung |
+|---|---|
+| **Bảng** | `questions`, `profiles`, `exam_sessions` |
+| **Cột thiếu** | Tự `ALTER TABLE ADD COLUMN IF NOT EXISTS` nếu `questions` đã tồn tại từ trước; tự chuyển `options` sang `jsonb` |
+| **Constraints** | `answer ∈ (A,B,C,D)`, `difficulty ∈ (easy,medium,hard)`, FK `created_by → auth.users` |
+| **Index** | `subject`, `difficulty`, `created_at`, `(user_id, created_at)` |
+| **RLS** | Câu hỏi: ai cũng đọc, chỉ `admin` ghi. Phiên thi: mỗi user chỉ thấy của mình |
+| **Grants** | `anon` đọc `questions`; `authenticated` ghi theo RLS |
+| **Trigger** | `updated_at` tự cập nhật; tự tạo `profiles` khi có user mới (**user đăng ký đầu tiên = admin**) |
+| **Backfill** | Tạo profile cho user đã tồn tại trước đó; nếu chưa có admin thì nâng user cũ nhất lên admin |
+| **Realtime** | Thêm `questions` vào publication `supabase_realtime` |
+| **Seed** | 7 câu hỏi mẫu — chỉ chạy khi bảng còn trống |
+
+Script **idempotent**: chạy lại bao nhiêu lần cũng an toàn, không mất dữ liệu.
+
+### Bước 2 — Cấu hình Authentication
+
+**Dashboard → Authentication → Sign In / Providers → Email**:
+
+| Cấu hình | Giá trị nên dùng |
+|---|---|
+| **Enable Email provider** | ✅ Bật |
+| **Confirm email** | ❌ **Tắt** khi dev để đăng ký xong vào được ngay. Bật lại khi lên production |
+| Minimum password length | `6` (app cũng validate 6) |
+
+**Authentication → URL Configuration**:
+
+| Field | Dev | Production |
+|---|---|---|
+| Site URL | `http://localhost:5173` | `https://your-domain.vercel.app` |
+| Redirect URLs | `http://localhost:5173/**` | `https://your-domain.vercel.app/**` |
+
+### Bước 3 — Bật Realtime (nếu chưa)
+
+`schema.sql` đã tự thêm, nhưng có thể kiểm tra tại
+**Database → Publications → `supabase_realtime`** → đảm bảo bảng `questions` được tick.
+Không có Realtime app vẫn chạy bình thường, chỉ không tự refresh khi admin sửa dữ liệu.
+
+### Bước 4 — Kiểm tra setup
+
+Từ terminal:
+
+```bash
+npm run check
+```
+
+Kết quả mong đợi:
+
+```
+1. Biến môi trường (.env.local)
+  ✓ URL: https://<ref>.supabase.co
+  ✓ Key: sb_publishable_…
+2. Bảng dữ liệu
+  ✓ questions: OK
+  ✓ profiles: OK
+  ✓ exam_sessions: OK
+3. Authentication
+  ✓ Email provider: đã bật
+  ✓ Cho phép đăng ký tài khoản mới
+  ✓ Không bắt xác nhận email
+Tổng kết
+  ✓ Supabase đã sẵn sàng.
+```
+
+Kiểm tra sâu hơn ở phía database: **SQL Editor → New query** → dán `sql/verify.sql` → **Run**.
+Script trả về 10 dòng, mỗi dòng có cột `status`:
+
+- `PASS` — đạt
+- `FAIL` — chạy lại `schema.sql`
+- `WARN` — không nghiêm trọng (ví dụ chưa có câu hỏi / chưa có admin)
+
+### Bước 5 — Tạo tài khoản admin
+
+Vào `/login` → tab **Sign Up** → đăng ký. **Tài khoản đầu tiên tự động là `admin`.**
+
+Nâng quyền thủ công khi cần:
+
+```sql
+update public.profiles set role = 'admin' where email = 'you@example.com';
+```
+
+---
+
+## Import 2 bộ đề từ PDF (120 câu + hình)
+
+Hai file `exam_v1_*.pdf` và `exam_v2_*.pdf` (mỗi đề 60 câu, môn *Principles of
+Macroeconomics Part I*) đã được trích xuất sẵn. Kết quả có trong repo:
+
+| Thành phần | Vị trí | Ghi chú |
+|---|---|---|
+| Câu hỏi + đáp án lựa chọn | `scripts/out/exams.json` | 120 câu, mỗi câu đủ 4 phương án A–D |
+| Ảnh Figure / Table | `public/exams/exam-v1/`, `public/exams/exam-v2/` | 73 ảnh PNG render ở 3× từ PDF |
+| SQL import | `sql/seed-exams.sql` | 120 câu, `ON CONFLICT` nên chạy lại an toàn |
+
+**Cách nạp vào Supabase** — SQL Editor, chạy theo thứ tự:
+
+1. `sql/schema.sql`
+2. `sql/migration-exams.sql` — thêm `exam_code`, `exam_title`, `question_no`, `image_urls`, `refs`; cho `answer` nhận NULL
+3. `sql/seed-exams.sql` — nạp 120 câu
+
+Sau đó `npm run dev` → `/exam` sẽ có 2 chip chọn bộ đề, làm nguyên đề giữ đúng thứ tự câu 1→60,
+kèm hình đồ thị/bảng số liệu (bấm vào ảnh để phóng to).
+
+### ⚠️ Đáp án đúng
+
+**File PDF gốc không kèm answer key**, nên 120 câu được nạp với `answer = NULL`.
+Hệ quả: câu chưa có đáp án sẽ không chấm điểm được. Cách nhập:
+
+- **Qua web:** `/manage` → cột **Đáp án** hiện `?` ở câu còn thiếu → bấm **Sửa** → chọn A/B/C/D.
+  Nội dung câu hỏi và hình ảnh được giữ nguyên khi lưu.
+- **Hàng loạt bằng SQL** (nhanh hơn khi có sẵn danh sách đáp án):
+
+  ```sql
+  update public.questions as t set answer = v.ans
+  from (values
+    ('exam-v1', 1,'B'), ('exam-v1', 2,'C'), ('exam-v1', 3,'C')
+    -- … thêm các câu còn lại
+  ) as v(code, no, ans)
+  where t.exam_code = v.code and t.question_no = v.no;
+  ```
+
+Ở trang `/exam` có tuỳ chọn **“Chỉ lấy câu đã có đáp án”** (bật mặc định) để chỉ thi
+những câu chấm điểm được; tắt đi nếu chỉ muốn đọc đề.
+
+### Chạy lại quá trình trích xuất
+
+```bash
+npm run exams:build     # extract PDF → JSON + ảnh, rồi sinh seed-exams.sql
+npm run exams:inspect   # kiểm tra: số câu, số ảnh, lỗi font, câu dẫn lạ
+```
+
+Yêu cầu Python + `pymupdf` (`pip install pymupdf`). Script tự phục hồi các ligature
+`fi`/`fl` bị mất và khoảng trắng bị dính do font trong PDF gốc; bảng số liệu được
+giữ nguyên định dạng bằng cách render thành ảnh thay vì lấy text.
+
+---
+
+## Sử dụng
+
+1. Đăng nhập bằng tài khoản admin → menu **Quản lý** xuất hiện → thêm/sửa/xoá câu hỏi.
+2. Vào **Làm bài** → chọn môn, độ khó, số câu, thời gian → bắt đầu.
+3. Nộp bài → tự động chuyển sang trang kết quả, kèm review từng câu.
+4. Vào **Lịch sử** để xem biểu đồ tiến độ.
+
+> Chưa đăng nhập vẫn làm bài được, nhưng kết quả **không được lưu** vào lịch sử.
+
+---
+
+## Scripts
+
+| Command | Mô tả |
+|---|---|
+| `npm run dev` | Dev server (HMR) |
+| `npm run build` | Build production vào `dist/` |
+| `npm run preview` | Xem trước bản build |
+| `npm run lint` | Kiểm tra code bằng Oxlint |
+| `npm run check` | Kiểm tra kết nối & setup Supabase |
+| `npm run exams:build` | Trích xuất PDF → JSON + ảnh, rồi sinh `sql/seed-exams.sql` |
+| `npm run exams:inspect` | Kiểm tra chất lượng dữ liệu đề đã trích xuất |
+
+---
+
+## Deploy lên Vercel
+
+1. Push code lên GitHub.
+2. Vercel → **New Project** → import repo. Framework tự nhận **Vite**.
+3. Thêm Environment Variables (Production + Preview):
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+4. **Deploy**.
+
+`vercel.json` đã cấu hình rewrite mọi route về `index.html` (cần cho React Router) và cache assets 1 năm.
+
+Sau khi có domain, vào **Supabase → Authentication → URL Configuration** và thêm domain đó vào
+*Site URL* / *Redirect URLs*.
+
+---
+
+## Xử lý sự cố
+
+| Thông báo trên web | Nguyên nhân | Cách sửa |
+|---|---|---|
+| **API key Supabase không hợp lệ** (`Invalid API key`, 401) | `VITE_SUPABASE_ANON_KEY` sai, bị copy thiếu, hoặc đã bị thu hồi | Supabase → **Project Settings → API Keys** → copy lại **toàn bộ** key `anon public` / `publishable` → dán vào `.env.local` → **restart dev server** |
+| **VITE_SUPABASE_ANON_KEY có vẻ bị cắt ngắn** | Key dán vào bị thiếu ký tự | Copy lại bằng nút Copy trên dashboard, không copy thủ công |
+| **Bảng dữ liệu chưa được tạo** (`does not exist` / `PGRST205`) | Chưa chạy schema | Dán `sql/schema.sql` vào **SQL Editor** → Run, rồi chạy `sql/verify.sql` để kiểm tra |
+| **Không có quyền thực hiện** (RLS) | Tài khoản đang là `student` | `update public.profiles set role = 'admin' where email = '<email>';` |
+| **Không kết nối được Supabase** | Mạng hoặc `VITE_SUPABASE_URL` sai | Kiểm tra mạng và URL dạng `https://<ref>.supabase.co` |
+| Đổi `.env.local` mà không có tác dụng | Vite chỉ đọc env lúc khởi động | Dừng (`Ctrl+C`) rồi chạy lại `npm run dev` |
+| Đăng ký xong không đăng nhập được | Supabase đang bắt xác nhận email | **Authentication → Providers → Email** → tắt *Confirm email*, hoặc mở link trong hộp thư |
+| Đăng nhập rồi mà vẫn báo "Admin only" | Profile đang là `student` | Chạy câu `update public.profiles set role='admin' …` ở trên rồi tải lại trang |
+
+Kiểm tra nhanh key bằng dòng lệnh (PowerShell) — trả về `200` là key hợp lệ:
+
+```powershell
+$k = "<anon key>"
+curl.exe -s -o out.txt -w "%{http_code}`n" `
+  "https://<project-ref>.supabase.co/rest/v1/questions?select=id&limit=1" `
+  -H "apikey: $k"
+```
+
+---
+
+## Ghi chú kỹ thuật
+
+- **Bảo mật:** phân quyền được thực thi ở tầng database (RLS), không chỉ ở UI. `anon key` là public key an toàn để expose ở frontend.
+- **Định dạng `options`:** lưu `jsonb` dạng `["A. …", "B. …", "C. …", "D. …"]`; `answer` là một trong `A`/`B`/`C`/`D`.
+- **`exam_sessions.answers`:** snapshot đầy đủ câu hỏi + đáp án tại thời điểm thi, nên kết quả cũ không bị sai lệch khi admin sửa/xoá câu hỏi.
+- **Làm bài khi chưa đăng nhập:** vẫn thi được, nhưng kết quả không lưu DB — trang kết quả nhận dữ liệu qua router state (`/results/local`).

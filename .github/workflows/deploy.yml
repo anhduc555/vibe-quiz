@@ -1,0 +1,71 @@
+# ============================================================
+#  Deploy QuizForge lên GitHub Pages
+#
+#  CÁCH DÙNG (làm 1 lần):
+#   1. Tạo repo trên GitHub rồi push code lên.
+#   2. Repo → Settings → Secrets and variables → Actions → New repository secret:
+#        VITE_SUPABASE_URL       = https://<ref>.supabase.co
+#        VITE_SUPABASE_ANON_KEY  = <anon public key>
+#   3. Repo → Settings → Pages → Source = "GitHub Actions".
+#   4. Push lên nhánh main → web tự build & lên sóng ở
+#      https://<user>.github.io/<repo>/
+#
+#  Cũng có thể chạy tay: tab Actions → workflow này → "Run workflow".
+# ============================================================
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Chỉ chạy 1 lần deploy tại một thời điểm
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run lint
+
+      - name: Build
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          # Repo dạng <user>.github.io thì để base '/', còn lại là '/<repo>/'
+          VITE_BASE: ${{ endsWith(github.repository, format('{0}.github.io', github.repository_owner)) && '/' || format('/{0}/', github.event.repository.name) }}
+        run: npm run build
+
+      - name: SPA fallback (404.html)
+        run: cp dist/index.html dist/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
