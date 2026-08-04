@@ -19,7 +19,6 @@ const C = {
 const head = (m) => console.log(`\n${C.bold}${C.cyan}${m}${C.reset}`);
 const ok   = (m) => console.log(`${C.green}  ✓${C.reset} ${m}`);
 const fail = (m) => console.log(`${C.red}  ✕${C.reset} ${m}`);
-const warn = (m) => console.log(`${C.yellow}  !${C.reset} ${m}`);
 const hint = (m) => console.log(`${C.dim}    → ${m}${C.reset}`);
 
 const git = (args, opts = {}) =>
