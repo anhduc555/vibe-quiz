@@ -285,16 +285,41 @@ giữ nguyên định dạng bằng cách render thành ảnh thay vì lấy tex
 | `npm run preview` | Xem trước bản build |
 | `npm run lint` | Kiểm tra code bằng Oxlint |
 | `npm run check` | Kiểm tra kết nối & setup Supabase |
-| `npm run push` | Push lên GitHub → tự deploy GitHub Pages |
+| `npm run push` | Push source lên GitHub |
+| `npm run deploy:pages` | Build & publish lên GitHub Pages (nhánh `gh-pages`) |
 | `npm run deploy` | Build & deploy lên Vercel |
 | `npm run exams:build` | Trích xuất PDF → JSON + ảnh, rồi sinh `sql/seed-exams.sql` |
 | `npm run exams:inspect` | Kiểm tra chất lượng dữ liệu đề đã trích xuất |
 
 ---
 
-## Đưa web lên internet
+## 🌐 Web đang chạy
 
-Code đã được commit sẵn trong git repo của project. Chọn **một** trong ba cách dưới.
+**https://anhduc555.github.io/vibe-quiz/**
+
+Cập nhật lại web sau khi sửa code — chỉ 1 lệnh:
+
+```bash
+npm run deploy:pages
+```
+
+---
+
+## Đưa web lên internet (nếu deploy repo khác)
+
+Chọn **một** trong các cách dưới.
+
+### Cách 0 — GitHub Pages qua nhánh `gh-pages` ⭐ (đang dùng, không cần vào Settings)
+
+```bash
+npm run push -- https://github.com/<user>/<repo>.git   # lần đầu: đẩy source
+npm run deploy:pages                                    # build + publish
+```
+
+`scripts/deploy-ghpages.mjs` tự: đọc tên repo từ remote → build với `VITE_BASE` đúng
+subpath → tạo `404.html` + `.nojekyll` → commit nội dung `dist/` lên nhánh `gh-pages`
+(qua git worktree tạm, không ảnh hưởng `main`) → force push. GitHub tự phát hành,
+**không phải mở Settings → Pages**.
 
 ### Cách 1 — Vercel bằng 1 lệnh
 

@@ -11,6 +11,7 @@
     "check": "node scripts/check-supabase.mjs",
     "deploy": "node scripts/deploy.mjs",
     "push": "node scripts/push-github.mjs",
+    "deploy:pages": "node scripts/deploy-ghpages.mjs",
     "exams:extract": "python scripts/extract_exams.py",
     "exams:inspect": "python scripts/inspect_exams.py",
     "exams:sql": "python scripts/build_seed_sql.py",
