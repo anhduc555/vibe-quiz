@@ -287,19 +287,71 @@ giữ nguyên định dạng bằng cách render thành ảnh thay vì lấy tex
 
 ---
 
-## Deploy lên Vercel
+## Đưa web lên internet
 
-1. Push code lên GitHub.
-2. Vercel → **New Project** → import repo. Framework tự nhận **Vite**.
-3. Thêm Environment Variables (Production + Preview):
+Code đã được commit sẵn trong git repo của project. Chọn **một** trong ba cách dưới.
+
+### Cách 1 — Vercel bằng 1 lệnh (nhanh nhất)
+
+```bash
+npx vercel login      # chọn Continue with GitHub → xác nhận trên trình duyệt
+npm run deploy        # lint → build → deploy production
+```
+
+`npm run deploy` (script `scripts/deploy.mjs`) tự kiểm tra env, chặn nếu vô tình dùng
+`sb_secret_` key, truyền biến môi trường vào lúc build nên **không cần cấu hình gì trên
+dashboard Vercel**, và in ra URL công khai khi xong.
+
+Không muốn login qua trình duyệt mỗi lần? Tạo token ở
+<https://vercel.com/account/tokens> rồi:
+
+```powershell
+$env:VERCEL_TOKEN = "<token>"
+npm run deploy
+```
+
+### Cách 2 — GitHub Pages (miễn phí, tự động mỗi lần push)
+
+1. Tạo repo trên GitHub, rồi:
+
+   ```bash
+   git remote add origin https://github.com/<user>/<repo>.git
+   git push -u origin main
+   ```
+
+2. Repo → **Settings → Secrets and variables → Actions → New repository secret**, thêm 2 secret:
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY`
-4. **Deploy**.
+3. Repo → **Settings → Pages → Source** = **GitHub Actions**.
+4. Push lên `main` → workflow `.github/workflows/deploy.yml` tự build và publish tại
+   `https://<user>.github.io/<repo>/`.
 
-`vercel.json` đã cấu hình rewrite mọi route về `index.html` (cần cho React Router) và cache assets 1 năm.
+Workflow đã xử lý sẵn subpath (`VITE_BASE`) và tạo `404.html` để React Router hoạt động.
 
-Sau khi có domain, vào **Supabase → Authentication → URL Configuration** và thêm domain đó vào
-*Site URL* / *Redirect URLs*.
+### Cách 3 — Netlify (kéo–thả, không cần CLI)
+
+```bash
+npm run build
+```
+
+Rồi kéo thư mục `dist/` vào <https://app.netlify.com/drop>. Thêm file
+`dist/_redirects` với nội dung `/* /index.html 200` nếu muốn refresh ở route con không bị 404.
+
+### ⚠️ Bắt buộc sau khi có domain
+
+**Supabase → Authentication → URL Configuration**:
+
+| Field | Giá trị |
+|---|---|
+| Site URL | `https://<domain-của-bạn>` |
+| Redirect URLs | `https://<domain-của-bạn>/**` |
+
+Thiếu bước này thì đăng nhập / đăng ký trên domain mới sẽ bị chặn.
+
+> **Về bảo mật:** `anon public key` được nhúng trong bundle là đúng thiết kế của Supabase —
+> quyền truy cập thật do Row Level Security ở database quyết định (xem `sql/schema.sql`).
+> Người lạ chỉ đọc được câu hỏi; chỉ `admin` sửa được dữ liệu, và mỗi user chỉ thấy
+> lịch sử làm bài của chính mình.
 
 ---
 
