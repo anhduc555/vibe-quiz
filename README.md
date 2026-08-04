@@ -70,7 +70,10 @@ src/
     HistoryPage.jsx       # Lịch sử + phân tích
     ManagePage.jsx        # Admin CRUD panel
 vercel.json               # SPA rewrites + cache headers
-.env.example              # Mẫu biến môi trường
+.github/workflows/
+  deploy.yml              # CI: tự build & publish GitHub Pages khi push
+.env.example              # Mẫu biến môi trường (dev)
+.env.production           # Env dùng khi build deploy (anon key — commit có chủ đích)
 ```
 
 ---
@@ -282,6 +285,8 @@ giữ nguyên định dạng bằng cách render thành ảnh thay vì lấy tex
 | `npm run preview` | Xem trước bản build |
 | `npm run lint` | Kiểm tra code bằng Oxlint |
 | `npm run check` | Kiểm tra kết nối & setup Supabase |
+| `npm run push` | Push lên GitHub → tự deploy GitHub Pages |
+| `npm run deploy` | Build & deploy lên Vercel |
 | `npm run exams:build` | Trích xuất PDF → JSON + ảnh, rồi sinh `sql/seed-exams.sql` |
 | `npm run exams:inspect` | Kiểm tra chất lượng dữ liệu đề đã trích xuất |
 
@@ -291,7 +296,7 @@ giữ nguyên định dạng bằng cách render thành ảnh thay vì lấy tex
 
 Code đã được commit sẵn trong git repo của project. Chọn **một** trong ba cách dưới.
 
-### Cách 1 — Vercel bằng 1 lệnh (nhanh nhất)
+### Cách 1 — Vercel bằng 1 lệnh
 
 ```bash
 npx vercel login      # chọn Continue with GitHub → xác nhận trên trình duyệt
@@ -310,23 +315,31 @@ $env:VERCEL_TOKEN = "<token>"
 npm run deploy
 ```
 
-### Cách 2 — GitHub Pages (miễn phí, tự động mỗi lần push)
+### Cách 2 — GitHub Pages ✅ (miễn phí, tự động mỗi lần push, **không cần secrets**)
 
-1. Tạo repo trên GitHub, rồi:
+**Bước 1 — Tạo repo trống:** <https://github.com/new>
+- Repository name: `quizforge` (hoặc tên khác)
+- Chọn **Public** — Pages miễn phí yêu cầu repo public
+- **Không** tick "Add a README file" → **Create repository**
 
-   ```bash
-   git remote add origin https://github.com/<user>/<repo>.git
-   git push -u origin main
-   ```
+**Bước 2 — Push (1 lệnh):**
 
-2. Repo → **Settings → Secrets and variables → Actions → New repository secret**, thêm 2 secret:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-3. Repo → **Settings → Pages → Source** = **GitHub Actions**.
-4. Push lên `main` → workflow `.github/workflows/deploy.yml` tự build và publish tại
-   `https://<user>.github.io/<repo>/`.
+```bash
+npm run push -- https://github.com/<user>/quizforge.git
+```
 
-Workflow đã xử lý sẵn subpath (`VITE_BASE`) và tạo `404.html` để React Router hoạt động.
+Script `scripts/push-github.mjs` tự commit phần còn sót, gắn remote, push, rồi in ra
+URL web cùng 2 bước cuối. Nếu GitHub hỏi Password, dán **Personal Access Token**
+(tạo tại <https://github.com/settings/tokens> → Generate new token (classic) → tick scope `repo`).
+
+**Bước 3 — Bật Pages:** repo → **Settings → Pages → Source** = **GitHub Actions**.
+
+Xong. Tab **Actions** sẽ chạy workflow ~1–2 phút, sau đó web công khai tại
+`https://<user>.github.io/quizforge/`. Lần sau chỉ cần `npm run push`.
+
+Workflow đã xử lý sẵn: subpath (`VITE_BASE`), `404.html` cho React Router, `.nojekyll`,
+và đọc env từ `.env.production` nên **không phải khai báo secret nào**. (Muốn dùng
+project Supabase khác thì thêm secret `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` để ghi đè.)
 
 ### Cách 3 — Netlify (kéo–thả, không cần CLI)
 

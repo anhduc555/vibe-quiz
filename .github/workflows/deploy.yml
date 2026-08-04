@@ -1,14 +1,16 @@
 # ============================================================
 #  Deploy QuizForge lên GitHub Pages
 #
-#  CÁCH DÙNG (làm 1 lần):
-#   1. Tạo repo trên GitHub rồi push code lên.
-#   2. Repo → Settings → Secrets and variables → Actions → New repository secret:
-#        VITE_SUPABASE_URL       = https://<ref>.supabase.co
-#        VITE_SUPABASE_ANON_KEY  = <anon public key>
-#   3. Repo → Settings → Pages → Source = "GitHub Actions".
-#   4. Push lên nhánh main → web tự build & lên sóng ở
-#      https://<user>.github.io/<repo>/
+#  CHỈ CẦN 2 BƯỚC (làm 1 lần):
+#   1. Tạo repo trên GitHub rồi push code lên nhánh `main`.
+#   2. Repo → Settings → Pages → Source = "GitHub Actions".
+#
+#  → Xong. Mỗi lần push lên `main`, web tự build và lên sóng tại
+#    https://<user>.github.io/<repo>/
+#
+#  KHÔNG cần khai báo secret: URL + anon key đã nằm trong .env.production
+#  (an toàn — quyền thật do Row Level Security ở Supabase quyết định).
+#  Nếu muốn dùng project Supabase khác, thêm secret cùng tên để ghi đè.
 #
 #  Cũng có thể chạy tay: tab Actions → workflow này → "Run workflow".
 # ============================================================
@@ -25,7 +27,7 @@ permissions:
   pages: write
   id-token: write
 
-# Chỉ chạy 1 lần deploy tại một thời điểm
+# Chỉ chạy 1 deploy tại một thời điểm
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -47,14 +49,17 @@ jobs:
 
       - name: Build
         env:
+          # Secret (nếu có) sẽ ghi đè giá trị trong .env.production
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
-          # Repo dạng <user>.github.io thì để base '/', còn lại là '/<repo>/'
+          # Repo dạng <user>.github.io → base '/', còn lại '/<repo>/'
           VITE_BASE: ${{ endsWith(github.repository, format('{0}.github.io', github.repository_owner)) && '/' || format('/{0}/', github.event.repository.name) }}
         run: npm run build
 
-      - name: SPA fallback (404.html)
-        run: cp dist/index.html dist/404.html
+      - name: SPA fallback + tắt Jekyll
+        run: |
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3
         with:
