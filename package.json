@@ -15,7 +15,8 @@
     "exams:extract": "python scripts/extract_exams.py",
     "exams:inspect": "python scripts/inspect_exams.py",
     "exams:sql": "python scripts/build_seed_sql.py",
-    "exams:build": "python scripts/extract_exams.py && python scripts/build_seed_sql.py"
+    "exams:onefile": "python scripts/build_all_sql.py && python scripts/verify_sql.py",
+    "exams:build": "python scripts/extract_exams.py && python scripts/build_seed_sql.py && python scripts/build_all_sql.py"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.112.0",
