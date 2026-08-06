@@ -17,7 +17,7 @@ dist/index.html                   0.78 kB Γöé gzip:   0.48 kB
 dist/assets/index-j420SMqv.css   53.20 kB Γöé gzip:  10.17 kB
 dist/assets/index-Ck6Q7v5H.js   540.42 kB Γöé gzip: 151.70 kB
 
-[32mΓ£ô built in 491ms[39m
+[32mΓ£ô built in 398ms[39m
 [32m  Γ£ô[0m dist/ sß║╡n s├áng (k├¿m 404.html + .nojekyll)
 [1m[36m3. Publish nh├ính gh-pages[0m
 warning: in the working copy of '404.html', LF will be replaced by CRLF the next time Git touches it
@@ -28,7 +28,8 @@ warning: in the working copy of 'index.html', LF will be replaced by CRLF the ne
 [32m  Γ£ô[0m ─É├ú commit nß╗Öi dung web
 
 [1m[36m4. Push l├¬n GitHub[0m
-Everything up-to-date
+To https://github.com/anhduc555/vibe-quiz.git
+   6879131..b5a1f07  gh-pages -> gh-pages
 
 [1m[36mHo├án tß║Ñt[0m
 [32m  Γ£ô[0m ─É├ú publish nh├ính gh-pages
@@ -46,5 +47,5 @@ k├⌐o xuß╗æng mß╗Ñc [1m"Build and deployment"[0m ΓåÆ [1mBranch
   ΓÇó Site URL:      https://anhduc555.github.io/vibe-quiz/
   ΓÇó Redirect URLs: https://anhduc555.github.io/vibe-quiz/**
 
-(node:33604) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(node:24788) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
 (Use `node --trace-deprecation ...` to show where the warning was created)
