@@ -16,7 +16,11 @@
     "exams:inspect": "python scripts/inspect_exams.py",
     "exams:sql": "python scripts/build_seed_sql.py",
     "exams:onefile": "python scripts/build_all_sql.py && python scripts/verify_sql.py",
-    "exams:build": "python scripts/extract_exams.py && python scripts/build_seed_sql.py && python scripts/build_all_sql.py"
+    "exams:build": "python scripts/extract_exams.py && python scripts/build_seed_sql.py && python scripts/build_all_sql.py",
+    "answers:build": "python scripts/build_answers.py && python scripts/verify_answers.py",
+    "answers:md": "python scripts/build_answer_md.py",
+    "answers:push": "node scripts/push-answers.mjs",
+    "test": "node scripts/test-duration.mjs && node scripts/test-parse-answers.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.112.0",

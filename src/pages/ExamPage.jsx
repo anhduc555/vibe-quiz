@@ -53,6 +53,7 @@ export default function ExamPage() {
 
   const startRef = useRef(null);
   const submittedRef = useRef(false);
+  const warnedRef = useRef(false);
 
   // ── Số câu khả dụng theo filter đang chọn ──────────────────
   const pool = useMemo(() => {
@@ -82,6 +83,10 @@ export default function ExamPage() {
   const answeredCount = Object.keys(answers).length;
   const activeQuestion = examQuestions[current];
   const remaining = limitSeconds > 0 ? Math.max(0, limitSeconds - elapsed) : null;
+
+  // Đề dài (90–150 phút) cần báo trước sớm hơn, không chỉ 60 giây cuối.
+  // Mốc nhắc: còn 5 phút với đề từ 30 phút trở lên, còn 1 phút với đề ngắn.
+  const warnAtSeconds = limitSeconds >= 30 * 60 ? 5 * 60 : 60;
 
   // ── Timer ──────────────────────────────────────────────────
   useEffect(() => {
@@ -115,6 +120,7 @@ export default function ExamPage() {
     setElapsed(0);
     setLimitSeconds(cfgMinutes * 60);
     submittedRef.current = false;
+    warnedRef.current = false;
     startRef.current = Date.now();
     setPhase('taking');
   };
@@ -214,6 +220,18 @@ export default function ExamPage() {
       submitExam(true);
     }
   }, [phase, elapsed, limitSeconds, submitExam]);
+
+  // ── Nhắc một lần khi gần hết giờ ───────────────────────────
+  useEffect(() => {
+    if (phase !== 'taking' || limitSeconds <= 0) return;
+    if (warnedRef.current) return;
+    const left = limitSeconds - elapsed;
+    if (left > 0 && left <= warnAtSeconds) {
+      warnedRef.current = true;
+      const mins = Math.ceil(left / 60);
+      showToast(`Còn khoảng ${mins} phút — hãy kiểm tra các câu chưa làm.`, 'warning', 6000);
+    }
+  }, [phase, elapsed, limitSeconds, warnAtSeconds, showToast]);
 
   // ── Keyboard shortcuts ─────────────────────────────────────
   useEffect(() => {
@@ -466,7 +484,8 @@ export default function ExamPage() {
   // ============================================================
   //  RENDER: TAKING
   // ============================================================
-  const lowTime = remaining !== null && remaining <= 60;
+  const lowTime = remaining !== null && remaining <= warnAtSeconds;
+  const criticalTime = remaining !== null && remaining <= 60;
 
   return (
     <main className="exam-run" id="exam-page">
@@ -489,7 +508,10 @@ export default function ExamPage() {
           <span className="exam-answered">
             Đã trả lời: <strong>{answeredCount}</strong>/{examQuestions.length}
           </span>
-          <div className={`exam-timer font-mono ${lowTime ? 'low' : ''}`} aria-live="polite">
+          <div
+            className={`exam-timer font-mono ${lowTime ? 'low' : ''} ${criticalTime ? 'critical' : ''}`}
+            aria-live="polite"
+          >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
             </svg>

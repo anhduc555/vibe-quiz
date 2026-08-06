@@ -17,27 +17,40 @@ export const QUESTION_COUNT_OPTIONS = [5, 10, 20, 30, 50];
 
 /** Giới hạn thời gian (phút). 0 = không giới hạn */
 export const TIME_LIMIT_OPTIONS = [
-  { value: 0,  label: 'No limit' },
-  { value: 5,  label: '5 minutes' },
-  { value: 10, label: '10 minutes' },
-  { value: 15, label: '15 minutes' },
-  { value: 30, label: '30 minutes' },
-  { value: 60, label: '60 minutes' },
+  { value: 0,   label: 'Không giới hạn' },
+  { value: 5,   label: '5 phút' },
+  { value: 10,  label: '10 phút' },
+  { value: 15,  label: '15 phút' },
+  { value: 30,  label: '30 phút' },
+  { value: 60,  label: '60 phút (1 giờ)' },
+  { value: 90,  label: '90 phút (1,5 giờ)' },
+  { value: 120, label: '120 phút (2 giờ)' },
+  { value: 150, label: '150 phút (2,5 giờ)' },
 ];
 
-/** mm:ss */
+/**
+ * Đồng hồ đếm: mm:ss, tự chuyển sang h:mm:ss khi vượt 1 giờ.
+ * Cần cho các mốc 90/120/150 phút — nếu không thì 150 phút sẽ
+ * hiện thành "150:00" rất khó đọc.
+ */
 export function formatDuration(totalSeconds) {
   const s = Math.max(0, Math.floor(totalSeconds || 0));
-  const m = Math.floor(s / 60);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
   const r = s % 60;
-  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  const mm = String(m).padStart(2, '0');
+  const ss = String(r).padStart(2, '0');
+  if (h > 0) return `${h}:${mm}:${ss}`;
+  return `${mm}:${ss}`;
 }
 
-/** "2m 35s" — dùng cho danh sách history */
+/** "2m 35s" / "1h 45m" — dùng cho danh sách history */
 export function formatDurationLong(totalSeconds) {
   const s = Math.max(0, Math.floor(totalSeconds || 0));
-  const m = Math.floor(s / 60);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
   const r = s % 60;
+  if (h > 0) return `${h}h ${m}m`;
   if (m === 0) return `${r}s`;
   return `${m}m ${r}s`;
 }

@@ -184,11 +184,18 @@ kbd {
   border-radius: 99px;
   font-size: 0.9rem; font-weight: 600; color: #60a5fa;
   white-space: nowrap;
+  /* Chữ số cùng bề rộng: đồng hồ không bị "nhảy" khi đếm,
+     và đủ chỗ cho định dạng h:mm:ss của đề 90–150 phút. */
+  font-variant-numeric: tabular-nums;
 }
+/* Sắp hết giờ (mốc 5 phút với đề dài) — đổi màu, chưa nháy */
 .exam-timer.low {
   background: rgba(239,68,68,0.12);
   border-color: rgba(239,68,68,0.4);
   color: #f87171;
+}
+/* Phút cuối — nháy để bắt buộc chú ý */
+.exam-timer.critical {
   animation: pulse 1s infinite;
 }
 
