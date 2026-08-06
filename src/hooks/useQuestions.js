@@ -6,14 +6,24 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { supabase, isSupabaseConfigured, supabaseConfigError } from '../lib/supabaseClient';
 import { normalizeOptions } from '../lib/constants';
+import { cropFor } from '../data/exam-crops';
 
-/** Chuẩn hoá một row từ DB về shape mà UI dùng */
+/**
+ * Chuẩn hoá một row từ DB về shape mà UI dùng.
+ *
+ * Ảnh đề bài: mỗi câu có hình đã được cắt riêng thành MỘT ảnh chứa
+ * đúng hình/bảng + câu dẫn của chính câu đó (xem src/data/exam-crops.js,
+ * sinh bởi scripts/crop_questions.py). Bản đồ tĩnh này được ưu tiên hơn
+ * image_urls trong DB để web hiện ảnh đúng ngay cả khi chưa chạy
+ * sql/images-exams.sql. Câu tự nhập tay (không thuộc bộ đề) giữ nguyên.
+ */
 function mapRow(row) {
+  const crop = cropFor(row.exam_code, row.question_no);
   return {
     ...row,
     options:    normalizeOptions(row.options),
-    image_urls: normalizeOptions(row.image_urls),
-    refs:       normalizeOptions(row.refs),
+    image_urls: crop ? [crop.image] : normalizeOptions(row.image_urls),
+    refs:       crop ? crop.refs    : normalizeOptions(row.refs),
   };
 }
 

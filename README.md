@@ -15,6 +15,7 @@ xem lại đáp án chi tiết và theo dõi tiến độ học tập qua biểu
 | **Làm bài** | Chọn môn, độ khó, số câu, giới hạn thời gian; trộn câu hỏi; palette điều hướng; đánh dấu câu; tự động nộp khi hết giờ |
 | **Phím tắt** | `A`–`D` hoặc `1`–`4` chọn đáp án · `←` `→` chuyển câu · `F` đánh dấu · `Ctrl`+`Enter` nộp bài |
 | **Kết quả** | Vòng tròn điểm có animation, xếp hạng A–F, thống kê đúng/sai/bỏ trống, phân tích theo độ khó & chương, xem lại từng câu kèm giải thích |
+| **Tra đáp án** | Trang `/review`: bảng đáp án nhanh, lời giải chi tiết từng câu kèm hình, tìm theo nội dung hoặc số câu, chế độ tự kiểm tra (ẩn/hiện đáp án) |
 | **Lịch sử & phân tích** | Điểm trung bình, điểm cao nhất, độ chính xác, tổng thời gian, biểu đồ diễn biến 10 lần gần nhất, hiệu suất theo môn |
 | **Phân quyền** | Supabase Auth (email + password), role `admin` / `student`, bảo vệ route bằng `ProtectedRoute`, Row Level Security ở tầng database |
 
@@ -30,10 +31,18 @@ scripts/
   extract_exams.py        # PDF → 120 câu + ảnh Figure/Table
   inspect_exams.py        # Kiểm tra chất lượng dữ liệu trích xuất
   build_seed_sql.py       # JSON → sql/seed-exams.sql
+  clean_raw.py            # Làm sạch ligature fi/fl trong text trích từ PDF
+  ocr_embedded.py         # OCR nhãn trục/đường trên đồ thị (MD1, LRAS, P, Y…)
+  ocr_points.py           # OCR tên điểm trên đồ thị
+  build_answers.py        # NGUỒN đáp án + lời giải → sql/answers-exams.sql
+  verify_answers.py       # Kiểm tra 120 câu: đủ, cú pháp, câu trùng cùng đáp án
+  build_answer_md.py      # Xuất bản Markdown đáp án để đọc/in
+  push-answers.mjs        # `npm run answers` — nạp đáp án lên Supabase
 sql/
   schema.sql              # Setup: tables, RLS, grants, triggers, realtime, seed
   migration-exams.sql     # Thêm exam_code, question_no, image_urls, refs
   seed-exams.sql          # 120 câu từ 2 bộ đề (tự sinh)
+  answers-exams.sql       # Đáp án + lời giải cho 120 câu (tự sinh)
   verify.sql              # Kiểm tra setup (10 mục PASS / FAIL / WARN)
 public/exams/             # Ảnh Figure/Table đã render từ PDF
 src/
@@ -66,6 +75,7 @@ src/
     DashboardPage.jsx     # Trang chủ: hero, thống kê, môn học, tính năng
     LoginPage.jsx         # Đăng nhập / đăng ký
     ExamPage.jsx          # Cấu hình đề + làm bài
+    ReviewPage.jsx        # Tra đáp án & lời giải (không cần làm bài)
     ResultsPage.jsx       # Kết quả + xem lại đáp án
     HistoryPage.jsx       # Lịch sử + phân tích
     ManagePage.jsx        # Admin CRUD panel
@@ -231,23 +241,45 @@ Macroeconomics Part I*) đã được trích xuất sẵn. Kết quả có trong
 Sau đó `npm run dev` → `/exam` sẽ có 2 chip chọn bộ đề, làm nguyên đề giữ đúng thứ tự câu 1→60,
 kèm hình đồ thị/bảng số liệu (bấm vào ảnh để phóng to).
 
-### ⚠️ Đáp án đúng
+### Đáp án & lời giải cho cả 120 câu
 
-**File PDF gốc không kèm answer key**, nên 120 câu được nạp với `answer = NULL`.
-Hệ quả: câu chưa có đáp án sẽ không chấm điểm được. Cách nhập:
+**File PDF gốc không kèm answer key.** Đáp án trong repo là kết quả **giải trực tiếp**
+từ đề bài, số liệu bảng và nhãn đọc được trên hình — không phải chép từ nguồn chính thức.
 
-- **Qua web:** `/manage` → cột **Đáp án** hiện `?` ở câu còn thiếu → bấm **Sửa** → chọn A/B/C/D.
-  Nội dung câu hỏi và hình ảnh được giữ nguyên khi lưu.
-- **Hàng loạt bằng SQL** (nhanh hơn khi có sẵn danh sách đáp án):
+| Thành phần | Vị trí |
+|---|---|
+| SQL nạp đáp án + lời giải | `sql/answers-exams.sql` |
+| Bản Markdown để đọc/in | `scripts/out/dap-an-loi-giai.md` |
+| Nguồn dữ liệu (sửa ở đây) | `scripts/build_answers.py` |
 
-  ```sql
-  update public.questions as t set answer = v.ans
-  from (values
-    ('exam-v1', 1,'B'), ('exam-v1', 2,'C'), ('exam-v1', 3,'C')
-    -- … thêm các câu còn lại
-  ) as v(code, no, ans)
-  where t.exam_code = v.code and t.question_no = v.no;
-  ```
+**Nạp lên Supabase** — chọn 1 trong 2 cách:
+
+```bash
+# Cách 1 — tự động (cần SUPABASE_SERVICE_ROLE_KEY hoặc ADMIN_EMAIL/PASSWORD
+#           trong .env.local, xem ghi chú trong .env.example)
+npm run answers
+
+# Cách 2 — thủ công: mở Supabase → SQL Editor → dán sql/answers-exams.sql → Run
+```
+
+Xong rồi, mở **`/review`** (menu **Đáp án**) để tra cứu mà không cần làm bài: chọn bộ đề,
+bảng đáp án nhanh 60 câu, tìm theo nội dung hoặc số câu, và có chế độ *tự kiểm tra*
+(tắt “Hiện sẵn đáp án” để tự nghĩ trước khi mở). Khi làm bài ở `/exam`, trang kết quả
+hiển thị lời giải ngay dưới mỗi câu.
+
+**16 câu có ghi chú `[CẦN ĐỐI CHIẾU HÌNH]`** trong phần lời giải: đáp án phụ thuộc chi
+tiết đồ thị mà OCR không đọc chắc được (thường là tên điểm 1 ký tự như A, B, Z, g–k nằm
+rời giữa hình). Mỗi ghi chú nêu rõ điều kiện lật ngược đáp án, ví dụ *“nếu điểm A nằm bên
+PHẢI LRAS thì đáp án đúng là B”* — chỉ cần liếc hình vài giây là chốt được. Lọc nhanh các
+câu này bằng checkbox **“Chỉ câu cần đối chiếu hình”** ở `/review`.
+
+**Kiểm chứng đã làm:** 22 câu xuất hiện ở cả hai đề (trùng nguyên văn đề bài lẫn 4 phương
+án). Hai đề được giải độc lập rồi đối chiếu — cả 22 cặp ra cùng đáp án. Phân bố A=29,
+B=35, C=36, D=20.
+
+**Sửa đáp án:** đổi dict `V1`/`V2` trong `scripts/build_answers.py` rồi chạy
+`npm run exams:answers` (tự sinh lại SQL + kiểm tra), sau đó `npm run answers`.
+Đừng sửa tay `sql/answers-exams.sql` vì file này được sinh tự động.
 
 Ở trang `/exam` có tuỳ chọn **“Chỉ lấy câu đã có đáp án”** (bật mặc định) để chỉ thi
 những câu chấm điểm được; tắt đi nếu chỉ muốn đọc đề.
@@ -290,6 +322,9 @@ giữ nguyên định dạng bằng cách render thành ảnh thay vì lấy tex
 | `npm run deploy` | Build & deploy lên Vercel |
 | `npm run exams:build` | Trích xuất PDF → JSON + ảnh, rồi sinh `sql/seed-exams.sql` |
 | `npm run exams:inspect` | Kiểm tra chất lượng dữ liệu đề đã trích xuất |
+| `npm run exams:answers` | Sinh lại `sql/answers-exams.sql` + kiểm tra 120 câu |
+| `npm run exams:answers:md` | Xuất bản Markdown `scripts/out/dap-an-loi-giai.md` |
+| `npm run answers` | Nạp đáp án + lời giải lên Supabase qua REST API |
 
 ---
 

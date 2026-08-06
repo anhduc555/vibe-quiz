@@ -54,15 +54,15 @@ export default function Navbar() {
         <NavLink to="/" className="navbar-brand" aria-label="QuizForge Home">
           <div className="brand-icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="url(#g1)" strokeWidth="1.8" strokeLinejoin="round"/>
-              <path d="M2 17l10 5 10-5" stroke="url(#g1)" strokeWidth="1.8" strokeLinejoin="round"/>
-              <path d="M2 12l10 5 10-5" stroke="url(#g2)" strokeWidth="1.8" strokeLinejoin="round"/>
+              <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="url(#g1)" strokeWidth="1.8" strokeLinejoin="round" />
+              <path d="M2 17l10 5 10-5" stroke="url(#g1)" strokeWidth="1.8" strokeLinejoin="round" />
+              <path d="M2 12l10 5 10-5" stroke="url(#g2)" strokeWidth="1.8" strokeLinejoin="round" />
               <defs>
                 <linearGradient id="g1" x1="2" y1="7" x2="22" y2="17" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#60a5fa"/><stop offset="1" stopColor="#a78bfa"/>
+                  <stop stopColor="#60a5fa" /><stop offset="1" stopColor="#a78bfa" />
                 </linearGradient>
                 <linearGradient id="g2" x1="2" y1="12" x2="22" y2="12" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#a78bfa"/><stop offset="1" stopColor="#34d399"/>
+                  <stop stopColor="#a78bfa" /><stop offset="1" stopColor="#34d399" />
                 </linearGradient>
               </defs>
             </svg>
@@ -74,15 +74,22 @@ export default function Navbar() {
         <nav className="navbar-nav" role="navigation" aria-label="Main navigation">
           <NavLink to="/exam" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
             </svg>
             Làm bài
+          </NavLink>
+
+          <NavLink to="/review" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            Đáp án
           </NavLink>
 
           {isAuthenticated && (
             <NavLink to="/history" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+                <line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" />
               </svg>
               Lịch sử
             </NavLink>
@@ -91,8 +98,8 @@ export default function Navbar() {
           {isAdmin && (
             <NavLink to="/manage" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
-                <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" />
               </svg>
               Quản lý
             </NavLink>
@@ -124,7 +131,7 @@ export default function Navbar() {
                 <span className="user-avatar">{initial}</span>
                 <span className="user-name">{displayName}</span>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
-                  <polyline points="6 9 12 15 18 9"/>
+                  <polyline points="6 9 12 15 18 9" />
                 </svg>
               </button>
 
@@ -140,6 +147,7 @@ export default function Navbar() {
                   <div className="ud-links">
                     <Link to="/history" role="menuitem" onClick={() => setMenuOpen(false)}>Lịch sử của tôi</Link>
                     <Link to="/exam" role="menuitem" onClick={() => setMenuOpen(false)}>Làm bài mới</Link>
+                    <Link to="/review" role="menuitem" onClick={() => setMenuOpen(false)}>Đáp án &amp; lời giải</Link>
                     {isAdmin && (
                       <Link to="/manage" role="menuitem" onClick={() => setMenuOpen(false)}>Quản lý câu hỏi</Link>
                     )}

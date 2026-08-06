@@ -41,22 +41,29 @@ export default function DashboardPage() {
         <div className="hero-cta">
           <Link to="/exam" className="btn btn-primary btn-lg" id="btn-go-exam">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
-              <polygon points="5 3 19 12 5 21 5 3"/>
+              <polygon points="5 3 19 12 5 21 5 3" />
             </svg>
             Bắt đầu làm bài
+          </Link>
+
+          <Link to="/review" className="btn btn-ghost btn-lg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            Đáp án &amp; lời giải
           </Link>
 
           {isAuthenticated ? (
             <Link to="/history" className="btn btn-ghost btn-lg">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+                <line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" />
               </svg>
               Lịch sử &amp; phân tích
             </Link>
           ) : (
             <Link to="/login" className="btn btn-ghost btn-lg">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" y1="12" x2="3" y2="12" />
               </svg>
               Đăng nhập
             </Link>
@@ -65,8 +72,8 @@ export default function DashboardPage() {
           {isAdmin && (
             <Link to="/manage" className="btn btn-ghost btn-lg">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
-                <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" />
               </svg>
               Quản lý câu hỏi
             </Link>
@@ -85,11 +92,11 @@ export default function DashboardPage() {
       {/* ── Stats Grid ── */}
       <section className="dash-stats anim-fadeup" style={{ animationDelay: '0.08s' }} aria-label="Thống kê câu hỏi">
         {[
-          { label: 'Tổng câu hỏi', value: loading ? '…' : questions.length,       icon: '📚', color: 'blue',   id: 'stat-total'    },
-          { label: 'Môn học',      value: loading ? '…' : stats.subjects.length,  icon: '🗂️', color: 'purple', id: 'stat-subjects' },
-          { label: 'Dễ',           value: loading ? '…' : stats.easy,             icon: '🟢', color: 'green',  id: 'stat-easy'     },
-          { label: 'Trung bình',   value: loading ? '…' : stats.medium,           icon: '🟡', color: 'gold',   id: 'stat-medium'   },
-          { label: 'Khó',          value: loading ? '…' : stats.hard,             icon: '🔴', color: 'red',    id: 'stat-hard'     },
+          { label: 'Tổng câu hỏi', value: loading ? '…' : questions.length, icon: '📚', color: 'blue', id: 'stat-total' },
+          { label: 'Môn học', value: loading ? '…' : stats.subjects.length, icon: '🗂️', color: 'purple', id: 'stat-subjects' },
+          { label: 'Dễ', value: loading ? '…' : stats.easy, icon: '🟢', color: 'green', id: 'stat-easy' },
+          { label: 'Trung bình', value: loading ? '…' : stats.medium, icon: '🟡', color: 'gold', id: 'stat-medium' },
+          { label: 'Khó', value: loading ? '…' : stats.hard, icon: '🔴', color: 'red', id: 'stat-hard' },
         ].map(s => (
           <div key={s.label} className={`dash-stat glass dash-stat-${s.color}`} id={s.id}>
             <div className="dash-stat-icon">{s.icon}</div>
@@ -166,10 +173,10 @@ export default function DashboardPage() {
 }
 
 const FEATURES = [
-  { icon: '⏱️', title: 'Thi có bấm giờ',      desc: 'Chọn giới hạn thời gian, tự động nộp bài khi hết giờ.' },
-  { icon: '🎯', title: 'Chấm điểm tức thì',   desc: 'Biết ngay điểm số, số câu đúng/sai và xếp hạng A–F.' },
-  { icon: '📖', title: 'Xem lại chi tiết',    desc: 'So sánh đáp án đã chọn với đáp án đúng kèm giải thích.' },
-  { icon: '📊', title: 'Phân tích tiến độ',   desc: 'Theo dõi điểm trung bình, độ chính xác theo môn & độ khó.' },
-  { icon: '⌨️', title: 'Phím tắt nhanh',      desc: 'Dùng A–D, 1–4, mũi tên và F để làm bài không cần chuột.' },
-  { icon: '🔐', title: 'Phân quyền',          desc: 'Admin quản lý câu hỏi, học viên chỉ làm bài và xem kết quả.' },
+  { icon: '⏱️', title: 'Thi có bấm giờ', desc: 'Chọn giới hạn thời gian, tự động nộp bài khi hết giờ.' },
+  { icon: '🎯', title: 'Chấm điểm tức thì', desc: 'Biết ngay điểm số, số câu đúng/sai và xếp hạng A–F.' },
+  { icon: '📖', title: 'Xem lại chi tiết', desc: 'So sánh đáp án đã chọn với đáp án đúng kèm giải thích.' },
+  { icon: '📊', title: 'Phân tích tiến độ', desc: 'Theo dõi điểm trung bình, độ chính xác theo môn & độ khó.' },
+  { icon: '⌨️', title: 'Phím tắt nhanh', desc: 'Dùng A–D, 1–4, mũi tên và F để làm bài không cần chuột.' },
+  { icon: '🔐', title: 'Phân quyền', desc: 'Admin quản lý câu hỏi, học viên chỉ làm bài và xem kết quả.' },
 ];

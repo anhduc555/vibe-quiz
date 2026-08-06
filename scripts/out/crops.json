@@ -1,0 +1,1374 @@
+[
+  {
+    "exam_code": "exam-v1",
+    "question_no": 2,
+    "references": [
+      "table-23-7"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q02-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 12,
+    "size": "717x274",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 3,
+    "references": [
+      "figure-34-9"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q03-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 1,
+    "size": "829x617",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 4,
+    "references": [
+      "table-25-1"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q04-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 26,
+    "size": "827x557",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 5,
+    "references": [
+      "table-29-5"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q05-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 9,
+    "size": "829x307",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 6,
+    "references": [
+      "table-28-6"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q06-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 16,
+    "size": "831x245",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 7,
+    "references": [
+      "figure-34-1"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q07-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "825x663",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 8,
+    "references": [
+      "figure-28-1"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q08-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "827x501",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 9,
+    "references": [
+      "figure-33-8"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q09-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "830x842",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 10,
+    "references": [
+      "figure-25-1"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q10-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 4,
+    "size": "827x851",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 11,
+    "references": [
+      "figure-32-7"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q11-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "829x370",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 12,
+    "references": [
+      "figure-26-3"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q12-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "828x748",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 14,
+    "references": [
+      "figure-30-2"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q14-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 6,
+    "size": "828x938",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 15,
+    "references": [
+      "table-24-10"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q15-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 17,
+    "size": "828x386",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 16,
+    "references": [
+      "table-24-12"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q16-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 18,
+    "size": "827x356",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 18,
+    "references": [
+      "table-23-6"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q18-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 19,
+    "size": "829x230",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 19,
+    "references": [
+      "table-23-1"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q19-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 29,
+    "size": "829x600",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 20,
+    "references": [
+      "figure-30-2"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q20-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "830x775",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 21,
+    "references": [
+      "figure-32-5"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q21-prompt.png",
+    "parts": 2,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "829x366",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 22,
+    "references": [
+      "figure-26-3"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q22-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 4,
+    "size": "827x839",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 23,
+    "references": [
+      "figure-32-5"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q23-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "829x376",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 24,
+    "references": [
+      "table-23-5"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q24-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 21,
+    "size": "829x333",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 25,
+    "references": [
+      "table-29-9"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q25-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 20,
+    "size": "829x329",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 26,
+    "references": [
+      "table-29-9"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q26-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 23,
+    "size": "831x491",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 27,
+    "references": [
+      "figure-33-9"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q27-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "829x866",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 29,
+    "references": [
+      "table-23-3"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q29-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 35,
+    "size": "829x734",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 30,
+    "references": [
+      "figure-28-3"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q30-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "828x666",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 32,
+    "references": [
+      "figure-30-3"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q32-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 5,
+    "size": "827x849",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 34,
+    "references": [
+      "figure-33-6"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q34-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "829x840",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 35,
+    "references": [
+      "figure-34-6"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q35-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 12,
+    "size": "830x883",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 36,
+    "references": [
+      "figure-30-1"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q36-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "826x595",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 37,
+    "references": [
+      "figure-25-1"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q37-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "827x810",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 40,
+    "references": [
+      "table-31-1"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q40-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 15,
+    "size": "829x165",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 41,
+    "references": [
+      "figure-28-3"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q41-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "826x662",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 42,
+    "references": [
+      "figure-34-2"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q42-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 5,
+    "size": "828x560",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 43,
+    "references": [
+      "figure-26-4"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q43-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 5,
+    "size": "827x863",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 44,
+    "references": [
+      "figure-26-5"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q44-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "829x706",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 45,
+    "references": [
+      "table-31-2"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q45-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 23,
+    "size": "829x336",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 46,
+    "references": [
+      "figure-32-3"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q46-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "829x318",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 47,
+    "references": [
+      "table-24-6"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q47-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 16,
+    "size": "827x346",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 49,
+    "references": [
+      "figure-25-1"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q49-prompt.png",
+    "parts": 2,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "827x840",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 50,
+    "references": [
+      "figure-30-3"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q50-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "826x767",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 51,
+    "references": [
+      "figure-33-5"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q51-prompt.png",
+    "parts": 2,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "826x770",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 53,
+    "references": [
+      "table-23-4"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q53-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 13,
+    "size": "827x345",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 55,
+    "references": [
+      "figure-26-3"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q55-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "829x798",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 56,
+    "references": [
+      "figure-33-6"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q56-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "829x841",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 57,
+    "references": [
+      "figure-32-4"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q57-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 6,
+    "size": "829x445",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 58,
+    "references": [
+      "figure-34-5"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q58-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 4,
+    "size": "826x805",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 59,
+    "references": [
+      "table-26-1"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q59-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 46,
+    "size": "829x291",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v1",
+    "question_no": 60,
+    "references": [
+      "table-29-4"
+    ],
+    "image": "/exams/exam-v1/exam-v1-q60-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 12,
+    "size": "829x420",
+    "source": "exam_v1_260523_221838.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 1,
+    "references": [
+      "figure-32-3"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q01-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "828x324",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 2,
+    "references": [
+      "table-23-4"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q02-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 13,
+    "size": "827x346",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 3,
+    "references": [
+      "table-26-3"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q03-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 14,
+    "size": "830x353",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 4,
+    "references": [
+      "figure-28-1"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q04-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "828x501",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 5,
+    "references": [
+      "figure-34-3"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q05-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "829x497",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 6,
+    "references": [
+      "figure-32-7"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q06-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "829x370",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 7,
+    "references": [
+      "table-28-6"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q07-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 16,
+    "size": "831x245",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 8,
+    "references": [
+      "figure-32-7"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q08-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 5,
+    "size": "829x449",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 10,
+    "references": [
+      "table-28-7"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q10-prompt.png",
+    "parts": 2,
+    "has_figure": false,
+    "text_lines": 22,
+    "size": "827x459",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 11,
+    "references": [
+      "table-24-4"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q11-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 16,
+    "size": "827x345",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 12,
+    "references": [
+      "figure-33-6"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q12-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "829x841",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 13,
+    "references": [
+      "figure-25-1"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q13-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 4,
+    "size": "827x851",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 14,
+    "references": [
+      "table-24-8"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q14-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 16,
+    "size": "830x346",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 15,
+    "references": [
+      "figure-34-4"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q15-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "827x804",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 16,
+    "references": [
+      "table-23-5"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q16-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 19,
+    "size": "831x256",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 17,
+    "references": [
+      "figure-33-5"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q17-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "826x770",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 18,
+    "references": [
+      "figure-34-2"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q18-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 5,
+    "size": "828x560",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 20,
+    "references": [
+      "table-24-3"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q20-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 13,
+    "size": "830x305",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 21,
+    "references": [
+      "table-23-7"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q21-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 12,
+    "size": "714x274",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 22,
+    "references": [
+      "table-23-9"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q22-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 16,
+    "size": "829x211",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 23,
+    "references": [
+      "figure-26-4"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q23-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 5,
+    "size": "827x863",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 24,
+    "references": [
+      "figure-32-5"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q24-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "831x337",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 25,
+    "references": [
+      "figure-33-8"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q25-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "829x796",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 26,
+    "references": [
+      "table-29-2"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q26-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 25,
+    "size": "827x596",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 27,
+    "references": [
+      "table-23-7"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q27-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 12,
+    "size": "717x274",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 28,
+    "references": [
+      "figure-34-2"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q28-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "830x482",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 29,
+    "references": [
+      "figure-26-3"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q29-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "826x748",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 30,
+    "references": [
+      "figure-34-2"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q30-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "827x472",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 32,
+    "references": [
+      "table-31-2"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q32-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 23,
+    "size": "829x336",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 33,
+    "references": [
+      "figure-25-1"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q33-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "827x810",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 34,
+    "references": [
+      "figure-28-4"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q34-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "828x607",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 35,
+    "references": [
+      "table-29-7"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q35-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 17,
+    "size": "829x279",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 37,
+    "references": [
+      "figure-33-6"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q37-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "829x837",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 38,
+    "references": [
+      "figure-26-3"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q38-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 4,
+    "size": "827x829",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 40,
+    "references": [
+      "table-29-9"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q40-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 23,
+    "size": "830x491",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 42,
+    "references": [
+      "figure-30-2"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q42-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "826x768",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 43,
+    "references": [
+      "figure-30-1"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q43-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 2,
+    "size": "827x591",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 45,
+    "references": [
+      "table-29-9"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q45-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 21,
+    "size": "829x373",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 46,
+    "references": [
+      "table-25-1"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q46-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 26,
+    "size": "827x556",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 47,
+    "references": [
+      "figure-30-3"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q47-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 5,
+    "size": "828x848",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 49,
+    "references": [
+      "table-23-6"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q49-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 21,
+    "size": "831x321",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 50,
+    "references": [
+      "figure-33-5"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q50-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "826x811",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 51,
+    "references": [
+      "figure-25-1"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q51-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "827x810",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 52,
+    "references": [
+      "figure-30-2"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q52-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 5,
+    "size": "828x849",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 53,
+    "references": [
+      "figure-30-2"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q53-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 8,
+    "size": "830x924",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 54,
+    "references": [
+      "table-26-1"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q54-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 46,
+    "size": "831x290",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 55,
+    "references": [
+      "figure-32-5"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q55-prompt.png",
+    "parts": 2,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "829x394",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 58,
+    "references": [
+      "table-31-1"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q58-prompt.png",
+    "parts": 1,
+    "has_figure": false,
+    "text_lines": 15,
+    "size": "829x165",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  },
+  {
+    "exam_code": "exam-v2",
+    "question_no": 59,
+    "references": [
+      "figure-26-4"
+    ],
+    "image": "/exams/exam-v2/exam-v2-q59-prompt.png",
+    "parts": 1,
+    "has_figure": true,
+    "text_lines": 3,
+    "size": "827x747",
+    "source": "exam_v2_260523_223455.pdf",
+    "warnings": []
+  }
+]

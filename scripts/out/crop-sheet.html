@@ -1,0 +1,925 @@
+<!doctype html><meta charset='utf-8'>
+<title>Kiem tra anh de bai</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; font: 14px/1.5 system-ui, sans-serif; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+p.sub { margin: 0 0 20px; opacity: .7; }
+.filters { position: sticky; top: 0; padding: 10px 0; margin-bottom: 12px;
+           background: Canvas; border-bottom: 1px solid color-mix(in srgb, CanvasText 15%, transparent); }
+button { font: inherit; padding: 5px 12px; margin-right: 6px; cursor: pointer;
+         border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
+         border-radius: 999px; background: transparent; color: inherit; }
+button.on { background: color-mix(in srgb, CanvasText 12%, transparent); font-weight: 600; }
+.row { display: grid; grid-template-columns: 90px 1fr 300px; gap: 18px;
+       padding: 18px 0; border-bottom: 1px solid color-mix(in srgb, CanvasText 12%, transparent); }
+.meta { font: 12px/1.6 ui-monospace, monospace; }
+.meta b { font-size: 15px; display: block; margin-bottom: 4px; }
+.tag { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px;
+       background: color-mix(in srgb, CanvasText 12%, transparent); margin-top: 4px; }
+.new img, .old img { max-width: 100%; border: 1px solid color-mix(in srgb, CanvasText 20%, transparent);
+                     border-radius: 6px; background: #fff; }
+.cap { font: 11px ui-monospace, monospace; opacity: .6; margin-bottom: 4px; }
+.old { opacity: .85; }
+</style>
+<h1>Anh de bai theo tung cau</h1>
+<p class='sub'>98 anh &middot; cot giua = anh MOI vua cat (hinh/bang + cau dan, khong co dap an) &middot; cot phai = anh Figure/Table cu</p>
+<div class='filters'>
+<button data-f='all' class='on'>Tat ca</button>
+<button data-f='multi'>Cau bi vat cot (noi manh)</button>
+<button data-f='figure'>Co hinh ve</button>
+<button data-f='table'>Bang so lieu</button>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v1<br>Cau 2</b>
+717x274<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q02-prompt.png</div><img src='../exams/exam-v1/exam-v1-q02-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/table-23-7.png</div><img src='../exams/exam-v1/table-23-7.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 3</b>
+829x617<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q03-prompt.png</div><img src='../exams/exam-v1/exam-v1-q03-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-34-9.png</div><img src='../exams/exam-v1/figure-34-9.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v1<br>Cau 4</b>
+827x557<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q04-prompt.png</div><img src='../exams/exam-v1/exam-v1-q04-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/table-25-1.png</div><img src='../exams/exam-v1/table-25-1.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v1<br>Cau 5</b>
+829x307<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q05-prompt.png</div><img src='../exams/exam-v1/exam-v1-q05-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/table-29-5.png</div><img src='../exams/exam-v1/table-29-5.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v1<br>Cau 6</b>
+831x245<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q06-prompt.png</div><img src='../exams/exam-v1/exam-v1-q06-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/table-28-6.png</div><img src='../exams/exam-v1/table-28-6.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 7</b>
+825x663<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q07-prompt.png</div><img src='../exams/exam-v1/exam-v1-q07-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-34-1.png</div><img src='../exams/exam-v1/figure-34-1.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 8</b>
+827x501<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q08-prompt.png</div><img src='../exams/exam-v1/exam-v1-q08-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-28-1.png</div><img src='../exams/exam-v1/figure-28-1.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 9</b>
+830x842<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q09-prompt.png</div><img src='../exams/exam-v1/exam-v1-q09-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-33-8.png</div><img src='../exams/exam-v1/figure-33-8.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 10</b>
+827x851<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q10-prompt.png</div><img src='../exams/exam-v1/exam-v1-q10-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-25-1.png</div><img src='../exams/exam-v1/figure-25-1.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 11</b>
+829x370<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q11-prompt.png</div><img src='../exams/exam-v1/exam-v1-q11-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-32-7.png</div><img src='../exams/exam-v1/figure-32-7.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 12</b>
+828x748<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q12-prompt.png</div><img src='../exams/exam-v1/exam-v1-q12-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-26-3.png</div><img src='../exams/exam-v1/figure-26-3.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 14</b>
+828x938<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q14-prompt.png</div><img src='../exams/exam-v1/exam-v1-q14-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-30-2.png</div><img src='../exams/exam-v1/figure-30-2.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v1<br>Cau 15</b>
+828x386<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q15-prompt.png</div><img src='../exams/exam-v1/exam-v1-q15-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/table-24-10.png</div><img src='../exams/exam-v1/table-24-10.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v1<br>Cau 16</b>
+827x356<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q16-prompt.png</div><img src='../exams/exam-v1/exam-v1-q16-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/table-24-12.png</div><img src='../exams/exam-v1/table-24-12.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v1<br>Cau 18</b>
+829x230<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q18-prompt.png</div><img src='../exams/exam-v1/exam-v1-q18-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/table-23-6.png</div><img src='../exams/exam-v1/table-23-6.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v1<br>Cau 19</b>
+829x600<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q19-prompt.png</div><img src='../exams/exam-v1/exam-v1-q19-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/table-23-1.png</div><img src='../exams/exam-v1/table-23-1.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 20</b>
+830x775<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q20-prompt.png</div><img src='../exams/exam-v1/exam-v1-q20-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-30-2.png</div><img src='../exams/exam-v1/figure-30-2.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='1' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 21</b>
+829x366<br>manh: 2
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q21-prompt.png</div><img src='../exams/exam-v1/exam-v1-q21-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-32-5.png</div><img src='../exams/exam-v1/figure-32-5.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 22</b>
+827x839<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q22-prompt.png</div><img src='../exams/exam-v1/exam-v1-q22-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-26-3.png</div><img src='../exams/exam-v1/figure-26-3.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 23</b>
+829x376<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q23-prompt.png</div><img src='../exams/exam-v1/exam-v1-q23-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-32-5.png</div><img src='../exams/exam-v1/figure-32-5.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v1<br>Cau 24</b>
+829x333<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q24-prompt.png</div><img src='../exams/exam-v1/exam-v1-q24-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/table-23-5.png</div><img src='../exams/exam-v1/table-23-5.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v1<br>Cau 25</b>
+829x329<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q25-prompt.png</div><img src='../exams/exam-v1/exam-v1-q25-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/table-29-9.png</div><img src='../exams/exam-v1/table-29-9.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v1<br>Cau 26</b>
+831x491<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q26-prompt.png</div><img src='../exams/exam-v1/exam-v1-q26-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/table-29-9.png</div><img src='../exams/exam-v1/table-29-9.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 27</b>
+829x866<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q27-prompt.png</div><img src='../exams/exam-v1/exam-v1-q27-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-33-9.png</div><img src='../exams/exam-v1/figure-33-9.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v1<br>Cau 29</b>
+829x734<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q29-prompt.png</div><img src='../exams/exam-v1/exam-v1-q29-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/table-23-3.png</div><img src='../exams/exam-v1/table-23-3.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 30</b>
+828x666<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q30-prompt.png</div><img src='../exams/exam-v1/exam-v1-q30-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-28-3.png</div><img src='../exams/exam-v1/figure-28-3.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 32</b>
+827x849<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q32-prompt.png</div><img src='../exams/exam-v1/exam-v1-q32-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-30-3.png</div><img src='../exams/exam-v1/figure-30-3.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 34</b>
+829x840<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q34-prompt.png</div><img src='../exams/exam-v1/exam-v1-q34-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-33-6.png</div><img src='../exams/exam-v1/figure-33-6.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 35</b>
+830x883<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q35-prompt.png</div><img src='../exams/exam-v1/exam-v1-q35-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-34-6.png</div><img src='../exams/exam-v1/figure-34-6.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 36</b>
+826x595<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q36-prompt.png</div><img src='../exams/exam-v1/exam-v1-q36-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-30-1.png</div><img src='../exams/exam-v1/figure-30-1.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 37</b>
+827x810<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q37-prompt.png</div><img src='../exams/exam-v1/exam-v1-q37-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-25-1.png</div><img src='../exams/exam-v1/figure-25-1.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v1<br>Cau 40</b>
+829x165<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q40-prompt.png</div><img src='../exams/exam-v1/exam-v1-q40-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/table-31-1.png</div><img src='../exams/exam-v1/table-31-1.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 41</b>
+826x662<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q41-prompt.png</div><img src='../exams/exam-v1/exam-v1-q41-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-28-3.png</div><img src='../exams/exam-v1/figure-28-3.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 42</b>
+828x560<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q42-prompt.png</div><img src='../exams/exam-v1/exam-v1-q42-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-34-2.png</div><img src='../exams/exam-v1/figure-34-2.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 43</b>
+827x863<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q43-prompt.png</div><img src='../exams/exam-v1/exam-v1-q43-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-26-4.png</div><img src='../exams/exam-v1/figure-26-4.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 44</b>
+829x706<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q44-prompt.png</div><img src='../exams/exam-v1/exam-v1-q44-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-26-5.png</div><img src='../exams/exam-v1/figure-26-5.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v1<br>Cau 45</b>
+829x336<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q45-prompt.png</div><img src='../exams/exam-v1/exam-v1-q45-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/table-31-2.png</div><img src='../exams/exam-v1/table-31-2.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 46</b>
+829x318<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q46-prompt.png</div><img src='../exams/exam-v1/exam-v1-q46-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-32-3.png</div><img src='../exams/exam-v1/figure-32-3.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v1<br>Cau 47</b>
+827x346<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q47-prompt.png</div><img src='../exams/exam-v1/exam-v1-q47-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/table-24-6.png</div><img src='../exams/exam-v1/table-24-6.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='1' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 49</b>
+827x840<br>manh: 2
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q49-prompt.png</div><img src='../exams/exam-v1/exam-v1-q49-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-25-1.png</div><img src='../exams/exam-v1/figure-25-1.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 50</b>
+826x767<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q50-prompt.png</div><img src='../exams/exam-v1/exam-v1-q50-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-30-3.png</div><img src='../exams/exam-v1/figure-30-3.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='1' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 51</b>
+826x770<br>manh: 2
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q51-prompt.png</div><img src='../exams/exam-v1/exam-v1-q51-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-33-5.png</div><img src='../exams/exam-v1/figure-33-5.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v1<br>Cau 53</b>
+827x345<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q53-prompt.png</div><img src='../exams/exam-v1/exam-v1-q53-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/table-23-4.png</div><img src='../exams/exam-v1/table-23-4.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 55</b>
+829x798<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q55-prompt.png</div><img src='../exams/exam-v1/exam-v1-q55-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-26-3.png</div><img src='../exams/exam-v1/figure-26-3.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 56</b>
+829x841<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q56-prompt.png</div><img src='../exams/exam-v1/exam-v1-q56-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-33-6.png</div><img src='../exams/exam-v1/figure-33-6.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 57</b>
+829x445<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q57-prompt.png</div><img src='../exams/exam-v1/exam-v1-q57-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-32-4.png</div><img src='../exams/exam-v1/figure-32-4.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v1<br>Cau 58</b>
+826x805<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q58-prompt.png</div><img src='../exams/exam-v1/exam-v1-q58-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/figure-34-5.png</div><img src='../exams/exam-v1/figure-34-5.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v1<br>Cau 59</b>
+829x291<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q59-prompt.png</div><img src='../exams/exam-v1/exam-v1-q59-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/table-26-1.png</div><img src='../exams/exam-v1/table-26-1.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v1<br>Cau 60</b>
+829x420<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v1/exam-v1-q60-prompt.png</div><img src='../exams/exam-v1/exam-v1-q60-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v1/table-29-4.png</div><img src='../exams/exam-v1/table-29-4.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 1</b>
+828x324<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q01-prompt.png</div><img src='../exams/exam-v2/exam-v2-q01-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-32-3.png</div><img src='../exams/exam-v2/figure-32-3.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 2</b>
+827x346<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q02-prompt.png</div><img src='../exams/exam-v2/exam-v2-q02-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-23-4.png</div><img src='../exams/exam-v2/table-23-4.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 3</b>
+830x353<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q03-prompt.png</div><img src='../exams/exam-v2/exam-v2-q03-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-26-3.png</div><img src='../exams/exam-v2/table-26-3.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 4</b>
+828x501<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q04-prompt.png</div><img src='../exams/exam-v2/exam-v2-q04-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-28-1.png</div><img src='../exams/exam-v2/figure-28-1.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 5</b>
+829x497<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q05-prompt.png</div><img src='../exams/exam-v2/exam-v2-q05-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-34-3.png</div><img src='../exams/exam-v2/figure-34-3.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 6</b>
+829x370<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q06-prompt.png</div><img src='../exams/exam-v2/exam-v2-q06-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-32-7.png</div><img src='../exams/exam-v2/figure-32-7.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 7</b>
+831x245<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q07-prompt.png</div><img src='../exams/exam-v2/exam-v2-q07-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-28-6.png</div><img src='../exams/exam-v2/table-28-6.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 8</b>
+829x449<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q08-prompt.png</div><img src='../exams/exam-v2/exam-v2-q08-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-32-7.png</div><img src='../exams/exam-v2/figure-32-7.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='1' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 10</b>
+827x459<br>manh: 2
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q10-prompt.png</div><img src='../exams/exam-v2/exam-v2-q10-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-28-7.png</div><img src='../exams/exam-v2/table-28-7.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 11</b>
+827x345<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q11-prompt.png</div><img src='../exams/exam-v2/exam-v2-q11-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-24-4.png</div><img src='../exams/exam-v2/table-24-4.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 12</b>
+829x841<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q12-prompt.png</div><img src='../exams/exam-v2/exam-v2-q12-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-33-6.png</div><img src='../exams/exam-v2/figure-33-6.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 13</b>
+827x851<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q13-prompt.png</div><img src='../exams/exam-v2/exam-v2-q13-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-25-1.png</div><img src='../exams/exam-v2/figure-25-1.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 14</b>
+830x346<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q14-prompt.png</div><img src='../exams/exam-v2/exam-v2-q14-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-24-8.png</div><img src='../exams/exam-v2/table-24-8.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 15</b>
+827x804<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q15-prompt.png</div><img src='../exams/exam-v2/exam-v2-q15-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-34-4.png</div><img src='../exams/exam-v2/figure-34-4.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 16</b>
+831x256<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q16-prompt.png</div><img src='../exams/exam-v2/exam-v2-q16-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-23-5.png</div><img src='../exams/exam-v2/table-23-5.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 17</b>
+826x770<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q17-prompt.png</div><img src='../exams/exam-v2/exam-v2-q17-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-33-5.png</div><img src='../exams/exam-v2/figure-33-5.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 18</b>
+828x560<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q18-prompt.png</div><img src='../exams/exam-v2/exam-v2-q18-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-34-2.png</div><img src='../exams/exam-v2/figure-34-2.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 20</b>
+830x305<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q20-prompt.png</div><img src='../exams/exam-v2/exam-v2-q20-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-24-3.png</div><img src='../exams/exam-v2/table-24-3.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 21</b>
+714x274<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q21-prompt.png</div><img src='../exams/exam-v2/exam-v2-q21-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-23-7.png</div><img src='../exams/exam-v2/table-23-7.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 22</b>
+829x211<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q22-prompt.png</div><img src='../exams/exam-v2/exam-v2-q22-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-23-9.png</div><img src='../exams/exam-v2/table-23-9.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 23</b>
+827x863<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q23-prompt.png</div><img src='../exams/exam-v2/exam-v2-q23-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-26-4.png</div><img src='../exams/exam-v2/figure-26-4.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 24</b>
+831x337<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q24-prompt.png</div><img src='../exams/exam-v2/exam-v2-q24-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-32-5.png</div><img src='../exams/exam-v2/figure-32-5.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 25</b>
+829x796<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q25-prompt.png</div><img src='../exams/exam-v2/exam-v2-q25-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-33-8.png</div><img src='../exams/exam-v2/figure-33-8.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 26</b>
+827x596<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q26-prompt.png</div><img src='../exams/exam-v2/exam-v2-q26-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-29-2.png</div><img src='../exams/exam-v2/table-29-2.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 27</b>
+717x274<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q27-prompt.png</div><img src='../exams/exam-v2/exam-v2-q27-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-23-7.png</div><img src='../exams/exam-v2/table-23-7.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 28</b>
+830x482<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q28-prompt.png</div><img src='../exams/exam-v2/exam-v2-q28-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-34-2.png</div><img src='../exams/exam-v2/figure-34-2.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 29</b>
+826x748<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q29-prompt.png</div><img src='../exams/exam-v2/exam-v2-q29-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-26-3.png</div><img src='../exams/exam-v2/figure-26-3.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 30</b>
+827x472<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q30-prompt.png</div><img src='../exams/exam-v2/exam-v2-q30-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-34-2.png</div><img src='../exams/exam-v2/figure-34-2.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 32</b>
+829x336<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q32-prompt.png</div><img src='../exams/exam-v2/exam-v2-q32-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-31-2.png</div><img src='../exams/exam-v2/table-31-2.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 33</b>
+827x810<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q33-prompt.png</div><img src='../exams/exam-v2/exam-v2-q33-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-25-1.png</div><img src='../exams/exam-v2/figure-25-1.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 34</b>
+828x607<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q34-prompt.png</div><img src='../exams/exam-v2/exam-v2-q34-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-28-4.png</div><img src='../exams/exam-v2/figure-28-4.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 35</b>
+829x279<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q35-prompt.png</div><img src='../exams/exam-v2/exam-v2-q35-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-29-7.png</div><img src='../exams/exam-v2/table-29-7.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 37</b>
+829x837<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q37-prompt.png</div><img src='../exams/exam-v2/exam-v2-q37-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-33-6.png</div><img src='../exams/exam-v2/figure-33-6.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 38</b>
+827x829<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q38-prompt.png</div><img src='../exams/exam-v2/exam-v2-q38-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-26-3.png</div><img src='../exams/exam-v2/figure-26-3.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 40</b>
+830x491<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q40-prompt.png</div><img src='../exams/exam-v2/exam-v2-q40-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-29-9.png</div><img src='../exams/exam-v2/table-29-9.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 42</b>
+826x768<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q42-prompt.png</div><img src='../exams/exam-v2/exam-v2-q42-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-30-2.png</div><img src='../exams/exam-v2/figure-30-2.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 43</b>
+827x591<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q43-prompt.png</div><img src='../exams/exam-v2/exam-v2-q43-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-30-1.png</div><img src='../exams/exam-v2/figure-30-1.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 45</b>
+829x373<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q45-prompt.png</div><img src='../exams/exam-v2/exam-v2-q45-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-29-9.png</div><img src='../exams/exam-v2/table-29-9.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 46</b>
+827x556<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q46-prompt.png</div><img src='../exams/exam-v2/exam-v2-q46-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-25-1.png</div><img src='../exams/exam-v2/table-25-1.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 47</b>
+828x848<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q47-prompt.png</div><img src='../exams/exam-v2/exam-v2-q47-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-30-3.png</div><img src='../exams/exam-v2/figure-30-3.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 49</b>
+831x321<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q49-prompt.png</div><img src='../exams/exam-v2/exam-v2-q49-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-23-6.png</div><img src='../exams/exam-v2/table-23-6.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 50</b>
+826x811<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q50-prompt.png</div><img src='../exams/exam-v2/exam-v2-q50-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-33-5.png</div><img src='../exams/exam-v2/figure-33-5.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 51</b>
+827x810<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q51-prompt.png</div><img src='../exams/exam-v2/exam-v2-q51-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-25-1.png</div><img src='../exams/exam-v2/figure-25-1.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 52</b>
+828x849<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q52-prompt.png</div><img src='../exams/exam-v2/exam-v2-q52-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-30-2.png</div><img src='../exams/exam-v2/figure-30-2.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 53</b>
+830x924<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q53-prompt.png</div><img src='../exams/exam-v2/exam-v2-q53-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-30-2.png</div><img src='../exams/exam-v2/figure-30-2.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 54</b>
+831x290<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q54-prompt.png</div><img src='../exams/exam-v2/exam-v2-q54-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-26-1.png</div><img src='../exams/exam-v2/table-26-1.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='1' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 55</b>
+829x394<br>manh: 2
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q55-prompt.png</div><img src='../exams/exam-v2/exam-v2-q55-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-32-5.png</div><img src='../exams/exam-v2/figure-32-5.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='0' data-table='1'>
+<div class='meta'>
+<b>De v2<br>Cau 58</b>
+829x165<br>manh: 1
+<span class='tag'>bang</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q58-prompt.png</div><img src='../exams/exam-v2/exam-v2-q58-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/table-31-1.png</div><img src='../exams/exam-v2/table-31-1.png' loading='lazy'></div>
+</div>
+<div class='row' data-multi='0' data-figure='1' data-table='0'>
+<div class='meta'>
+<b>De v2<br>Cau 59</b>
+827x747<br>manh: 1
+<span class='tag'>hinh ve</span>
+</div>
+<div class='new'><div class='cap'>MOI: /exams/exam-v2/exam-v2-q59-prompt.png</div><img src='../exams/exam-v2/exam-v2-q59-prompt.png' loading='lazy'></div>
+<div class='old'><div class='cap'>CU: /exams/exam-v2/figure-26-4.png</div><img src='../exams/exam-v2/figure-26-4.png' loading='lazy'></div>
+</div>
+<script>
+const btns = document.querySelectorAll('[data-f]');
+btns.forEach(b => b.onclick = () => {
+  btns.forEach(x => x.classList.toggle('on', x === b));
+  const f = b.dataset.f;
+  document.querySelectorAll('.row').forEach(r => {
+    r.style.display = (f === 'all' || r.dataset[f] === '1') ? '' : 'none';
+  });
+});
+</script>

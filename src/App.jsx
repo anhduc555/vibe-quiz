@@ -9,11 +9,12 @@ import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Navbar from './components/Navbar';
 import DashboardPage from './pages/DashboardPage';
-import ManagePage    from './pages/ManagePage';
-import ExamPage      from './pages/ExamPage';
-import ResultsPage   from './pages/ResultsPage';
-import HistoryPage   from './pages/HistoryPage';
-import LoginPage     from './pages/LoginPage';
+import ManagePage from './pages/ManagePage';
+import ExamPage from './pages/ExamPage';
+import ReviewPage from './pages/ReviewPage';
+import ResultsPage from './pages/ResultsPage';
+import HistoryPage from './pages/HistoryPage';
+import LoginPage from './pages/LoginPage';
 
 // Hỗ trợ deploy dưới subpath (GitHub Pages). BASE_URL do Vite chèn lúc build.
 const BASENAME = import.meta.env.BASE_URL?.replace(/\/$/, '') || '';
@@ -27,9 +28,10 @@ export default function App() {
             <Navbar />
             <Routes>
               {/* Public */}
-              <Route path="/"       element={<DashboardPage />} />
-              <Route path="/login"  element={<LoginPage />} />
-              <Route path="/exam"   element={<ExamPage />} />
+              <Route path="/" element={<DashboardPage />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/exam" element={<ExamPage />} />
+              <Route path="/review" element={<ReviewPage />} />
 
               {/* Phase 4: chỉ admin được quản lý câu hỏi */}
               <Route
