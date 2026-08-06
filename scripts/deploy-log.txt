@@ -1,0 +1,50 @@
+
+[1m[36m1. Repo ─æ├¡ch[0m
+[32m  Γ£ô[0m anhduc555/vibe-quiz
+[32m  Γ£ô[0m base path: /vibe-quiz/
+
+[1m[36m2. Build[0m
+
+> vibe@0.0.0 build
+> vite build
+
+[36mvite v8.2.0 [32mbuilding client environment for production...[36m[39m
+[2K
+transforming...Γ£ô 107 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.78 kB Γöé gzip:   0.48 kB
+dist/assets/index-j420SMqv.css   53.20 kB Γöé gzip:  10.17 kB
+dist/assets/index-Ck6Q7v5H.js   540.42 kB Γöé gzip: 151.70 kB
+
+[32mΓ£ô built in 491ms[39m
+[32m  Γ£ô[0m dist/ sß║╡n s├áng (k├¿m 404.html + .nojekyll)
+[1m[36m3. Publish nh├ính gh-pages[0m
+warning: in the working copy of '404.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'assets/index-Ck6Q7v5H.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'assets/index-j420SMqv.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'icons.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it
+[32m  Γ£ô[0m ─É├ú commit nß╗Öi dung web
+
+[1m[36m4. Push l├¬n GitHub[0m
+Everything up-to-date
+
+[1m[36mHo├án tß║Ñt[0m
+[32m  Γ£ô[0m ─É├ú publish nh├ính gh-pages
+
+[1m[32mWeb sß║╜ l├¬n tß║íi:  https://anhduc555.github.io/vibe-quiz/[0m
+[2m(GitHub cß║ºn ~1ΓÇô2 ph├║t ─æß╗â ph├ít h├ánh lß║ºn ─æß║ºu)[0m
+
+[33mNß║┐u sau 3 ph├║t vß║½n 404:[0m v├áo
+  [1mhttps://github.com/anhduc555/vibe-quiz/settings/pages[0m
+k├⌐o xuß╗æng mß╗Ñc [1m"Build and deployment"[0m ΓåÆ [1mBranch[0m ΓåÆ chß╗ìn
+[1mgh-pages[0m + [1m/ (root)[0m ΓåÆ [1mSave[0m.
+
+[36mViß╗çc cuß╗æi tr├¬n Supabase (1 lß║ºn):[0m
+  Authentication ΓåÆ URL Configuration
+  ΓÇó Site URL:      https://anhduc555.github.io/vibe-quiz/
+  ΓÇó Redirect URLs: https://anhduc555.github.io/vibe-quiz/**
+
+(node:33604) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
