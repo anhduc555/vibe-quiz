@@ -13,6 +13,8 @@
 .manage-title { font-size: 2rem; font-weight: 800; line-height: 1.15; }
 .manage-subtitle { font-size: 0.875rem; color: var(--c-muted); margin-top: 4px; }
 .warn-inline { color: #fbbf24; font-weight: 600; }
+.manage-header-actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+
 
 /* ── Lọc theo bộ đề ── */
 .exam-filter {

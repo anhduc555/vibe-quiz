@@ -98,6 +98,34 @@ export function useQuestions(initialFilters = {}) {
     return mapRow(data);
   }, []);
 
+  // ── 2b. CREATE MANY (import hàng loạt từ file) ─────────────
+  const createQuestions = useCallback(async (rows, { chunkSize = 50 } = {}) => {
+    if (!Array.isArray(rows) || rows.length === 0) return [];
+
+    const { data: userData } = await supabase.auth.getUser();
+    const createdBy = userData?.user?.id ?? null;
+    const inserted = [];
+
+    for (let i = 0; i < rows.length; i += chunkSize) {
+      const chunk = rows.slice(i, i + chunkSize).map(r => ({ ...r, created_by: createdBy }));
+      const { data, error: insertErr } = await supabase
+        .from('questions')
+        .insert(chunk)
+        .select();
+
+      if (insertErr) {
+        console.error('[useQuestions] bulk create error:', insertErr);
+        insertErr.insertedCount = inserted.length; // để UI báo số câu đã lưu được
+        if (inserted.length) setQuestions(prev => [...inserted, ...prev]);
+        throw insertErr;
+      }
+      inserted.push(...(data || []).map(mapRow));
+    }
+
+    setQuestions(prev => [...inserted, ...prev]);
+    return inserted;
+  }, []);
+
   // ── 3. UPDATE ──────────────────────────────────────────────
   const updateQuestion = useCallback(async (id, updates) => {
     const { data, error: updateErr } = await supabase
@@ -181,6 +209,7 @@ export function useQuestions(initialFilters = {}) {
     stats,
     fetchQuestions,
     createQuestion,
+    createQuestions,
     updateQuestion,
     deleteQuestion,
   };

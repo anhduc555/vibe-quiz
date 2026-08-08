@@ -10,6 +10,7 @@ import Modal, { ConfirmModal } from '../components/Modal';
 import QuestionForm from '../components/QuestionForm';
 import ErrorPanel from '../components/ErrorPanel';
 import QuestionImages from '../components/QuestionImages';
+import ImportFileModal from '../components/ImportFileModal';
 import { toErrorMessage } from '../lib/errors';
 import { DIFFICULTIES, DIFFICULTY_META, formatDateTime } from '../lib/constants';
 import './ManagePage.css';
@@ -17,9 +18,10 @@ import './ManagePage.css';
 export default function ManagePage() {
   const {
     questions, loading, error, stats,
-    fetchQuestions, createQuestion, updateQuestion, deleteQuestion,
+    fetchQuestions, createQuestion, createQuestions, updateQuestion, deleteQuestion,
   } = useQuestions();
   const { showToast } = useToast();
+
 
   // ── Filter state ───────────────────────────────────────────
   const [search,     setSearch]     = useState('');
@@ -41,6 +43,8 @@ export default function ManagePage() {
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [previewTarget, setPreviewTarget] = useState(null);
   const [isSaving,   setIsSaving]   = useState(false);
+  const [isImportOpen, setIsImportOpen] = useState(false);
+
 
   // ── Server-side filter (debounce 350ms) ────────────────────
   const firstRun = useRef(true);
@@ -94,6 +98,13 @@ export default function ManagePage() {
     }
   };
 
+  const handleImport = async (payloads) => {
+    const inserted = await createQuestions(payloads);
+    showToast(`Đã nhập ${inserted.length} câu hỏi từ file!`, 'success');
+    return inserted;
+  };
+
+
   // ── Render ─────────────────────────────────────────────────
   return (
     <main className="manage-page" id="manage-page">
@@ -112,13 +123,22 @@ export default function ManagePage() {
             )}
           </p>
         </div>
-        <button className="btn btn-primary btn-lg" onClick={openCreate} id="btn-create-question">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
-            <path d="M12 5v14M5 12h14"/>
-          </svg>
-          Câu hỏi mới
-        </button>
+        <div className="manage-header-actions">
+          <button className="btn btn-ghost btn-lg" onClick={() => setIsImportOpen(true)} id="btn-import-file">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Quét file
+          </button>
+          <button className="btn btn-primary btn-lg" onClick={openCreate} id="btn-create-question">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            Câu hỏi mới
+          </button>
+        </div>
       </section>
+
 
       {error && (
         <ErrorPanel
@@ -402,6 +422,15 @@ export default function ManagePage() {
         danger
       />
 
+      {/* ── Import từ file ── */}
+      <ImportFileModal
+        isOpen={isImportOpen}
+        onClose={() => setIsImportOpen(false)}
+        subjects={stats.subjects}
+        onImport={handleImport}
+      />
+
     </main>
   );
 }
+
